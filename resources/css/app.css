@@ -163,7 +163,7 @@
 
 /* card - start */
 .card-parent-1 {
-    @apply flex flex-col w-full h-fit p-[24px] gap-[24px] self-start bg-primary text-white1 rounded-2xl lg:rounded-3xl;
+    @apply flex flex-col w-full h-fit p-[24px] gap-[24px] self-start bg-primary text-white1 hover:bg-secondary hover:text-black1 rounded-2xl lg:rounded-3xl;
 }
 
 .card-parent-2 {
