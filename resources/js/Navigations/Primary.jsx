@@ -148,7 +148,7 @@ export default function Primary() {
                 <div className="flex justify-between items-center mb-3">
                     <div className="grid w-full sm:grid-cols-3 gap-5 items-center">
                         <div className="sm:col-span-2">
-                            <TextInput className="w-full border-black1/30 dark:border-black1/30" />
+                            <TextInput className="w-full border-black1/30 dark:border-black1/30" placeholder="Cari Barang di sini" />
                         </div>
 
                         <div className="hidden sm:flex">
