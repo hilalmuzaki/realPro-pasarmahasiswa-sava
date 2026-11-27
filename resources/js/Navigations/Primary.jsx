@@ -9,7 +9,7 @@ import SecondaryButton from "@/Components/SecondaryButton";
 import TextInput from "@/Components/TextInput";
 import { Link, usePage } from "@inertiajs/react";
 import { useState } from "react";
-import { HeartIcon, ShoppingCartIcon, BellAlertIcon } from "@heroicons/react/24/solid";
+import { HeartIcon, ShoppingCartIcon, BellAlertIcon } from "@heroicons/react/24/outline";
 
 export default function Primary() {
     const user = usePage().props.auth.user;
