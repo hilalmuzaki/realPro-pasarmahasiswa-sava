@@ -1,10 +1,10 @@
-export default function Checkbox({ className = '', ...props }) {
+export default function Checkbox({ className = "", ...props }) {
     return (
         <input
             {...props}
             type="checkbox"
             className={
-                'rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500 ' +
+                "rounded-sm lg:rounded-md bg-transparent border-black1 dark:border-white1 shadow-sm text-primary focus:ring-primary text-black1 " +
                 className
             }
         />
