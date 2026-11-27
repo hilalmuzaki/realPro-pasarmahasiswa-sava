@@ -9,6 +9,7 @@ import SecondaryButton from "@/Components/SecondaryButton";
 import TextInput from "@/Components/TextInput";
 import { Link, usePage } from "@inertiajs/react";
 import { useState } from "react";
+import { ShoppingCartIcon } from '@heroicons/react/24/solid'
 
 export default function Primary() {
     const user = usePage().props.auth.user;
@@ -60,6 +61,10 @@ export default function Primary() {
 
                     <div className="hidden sm:ms-6 sm:flex sm:items-center">
                         <div className="flex items-center gap-2 relative ms-3">
+                            <Link href={route('cart')}>
+                                <ShoppingCartIcon className="size-5" />
+                            </Link>
+
                             <Dropdown>
                                 <Dropdown.Trigger>
                                     <span className="inline-flex rounded-md">
@@ -99,7 +104,12 @@ export default function Primary() {
                                 </Dropdown.Content>
                             </Dropdown>
 
-                            <Link href="/admin" className="parent-cta-2 font-bold text-sm">Jual Barang</Link>
+                            <Link
+                                href="/admin"
+                                className="parent-cta-2 font-bold text-sm"
+                            >
+                                Jual Barang
+                            </Link>
                         </div>
                     </div>
 
@@ -148,7 +158,10 @@ export default function Primary() {
                 <div className="flex justify-between items-center gap-2 mb-3">
                     <div className="grid w-full sm:grid-cols-3 gap-2 items-center">
                         <div className="sm:col-span-2">
-                            <TextInput className="w-full border-black1/30" placeholder="Cari Barang di sini" />
+                            <TextInput
+                                className="w-full border-black1/30"
+                                placeholder="Cari Barang di sini"
+                            />
                         </div>
 
                         <div className="hidden sm:flex">
@@ -157,7 +170,9 @@ export default function Primary() {
                     </div>
                     <div className="flex items-center">
                         <div className="hidden lg:flex">
-                            <CTAPrimaryButton className="">Cari</CTAPrimaryButton>
+                            <CTAPrimaryButton className="">
+                                Cari
+                            </CTAPrimaryButton>
                         </div>
                     </div>
                 </div>
