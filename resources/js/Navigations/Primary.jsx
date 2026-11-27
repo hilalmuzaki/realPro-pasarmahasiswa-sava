@@ -80,12 +80,12 @@ export default function Primary() {
                                     <ShoppingCartIcon className="nav-button-icon-child" />
                                 </Link>
 
-                                <Link
+                                {/* <Link
                                     href={route("notification")}
                                     className="nav-button-icon-parent"
                                 >
                                     <BellAlertIcon className="nav-button-icon-child" />
-                                </Link>
+                                </Link> */}
                             </div>
 
                             <Dropdown>
