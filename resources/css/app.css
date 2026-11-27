@@ -175,7 +175,7 @@
 }
 
 .card_post-text_area-1 {
-    @apply flex flex-col w-full h-fit px-[24px] pb-[24px] gap-[24px];
+    @apply flex flex-col w-full h-fit px-[20px] pb-[20px] gap-[24px];
 }
 /* card - end */
 
