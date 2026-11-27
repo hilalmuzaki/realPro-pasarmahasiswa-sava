@@ -74,6 +74,10 @@
 .nav-desktop-link_group-1 {
     @apply hidden gap-[50px] sm:flex;
 }
+
+.nav-link-1 {
+    @apply inline-flex items-center p-5 text-sm font-medium hover:bg-black1/5 text-black1/60 hover:text-black1 transition duration-150 ease-in-out focus:outline-none;
+}
 /* navigation - end */
 
 /* body - start */
