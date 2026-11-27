@@ -66,7 +66,7 @@ export default function Primary() {
                             </Link>
 
                             <Link href={route("cart")}>
-                                <ShoppingCartIcon className="size-5" />
+                                <ShoppingCartIcon className="nav-button-icon" />
                             </Link>
 
                             <Link href={route("notification")}>
