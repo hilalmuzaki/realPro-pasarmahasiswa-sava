@@ -127,8 +127,8 @@
     @apply size-6 hover:opacity-50;
 }
 
-.nav-button-icon {
-    @apply size-6 hover:opacity-50;
+.nav-button-icon-child {
+    @apply size-5;
 }
 
 .parent-button-fit-1 {
