@@ -7,9 +7,7 @@ export default function Home() {
         <AuthenticatedLayout>
             <Head title="Home" />
 
-            <div className="hero_section-parent-1">
-                <Hero />
-            </div>
+            <Hero />
         </AuthenticatedLayout>
     );
 }
