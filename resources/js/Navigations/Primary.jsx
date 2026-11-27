@@ -62,7 +62,7 @@ export default function Primary() {
                     <div className="hidden sm:ms-6 sm:flex sm:items-center">
                         <div className="flex items-center gap-3 relative ms-3">
                             <Link href={route("favourites")}>
-                                <HeartIcon className="size-5" />
+                                <HeartIcon className="nav-button-icon" />
                             </Link>
 
                             <Link href={route("cart")}>
