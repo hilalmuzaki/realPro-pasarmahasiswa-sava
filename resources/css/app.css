@@ -171,7 +171,11 @@
 }
 
 .card_post-parent-1 {
-    @apply flex flex-col w-full h-fit p-[24px] gap-[24px] self-start bg-primary/10 text-black1 rounded-2xl lg:rounded-3xl;
+    @apply flex flex-col w-full h-fit gap-[16px] self-start bg-primary text-white1 hover:bg-secondary hover:text-black1 rounded-2xl lg:rounded-3xl cursor-pointer;
+}
+
+.card_post-text_area-1 {
+    @apply flex flex-col w-full h-fit px-[24px] pb-[24px] gap-[24px];
 }
 /* card - end */
 
