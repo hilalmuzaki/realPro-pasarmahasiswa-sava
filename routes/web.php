@@ -10,6 +10,7 @@ Route::prefix('/')->middleware('auth')->group(function () {
     Route::get('', [PublicAccessController::class, 'home'])->name('home');
     Route::get('cart', [PublicAccessController::class, 'cart'])->name('cart');
     Route::get('favourites', [PublicAccessController::class, 'favourites'])->name('favourites');
+    Route::get('notification', [PublicAccessController::class, 'notification'])->name('notification');
 });
 
 Route::get('/dashboard', function () {

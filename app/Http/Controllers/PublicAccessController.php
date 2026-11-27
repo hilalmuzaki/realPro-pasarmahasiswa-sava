@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class PublicAccessController extends Controller
 {
-    public function home() 
+    public function home()
     {
         return Inertia::render('PublicAccess/Home/Home', []);
     }
@@ -20,5 +19,10 @@ class PublicAccessController extends Controller
     public function favourites()
     {
         return Inertia::render('PublicAccess/Favourites', []);
+    }
+
+    public function notification()
+    {
+        return Inertia::render('PublicAccess/Notification', []);
     }
 }
