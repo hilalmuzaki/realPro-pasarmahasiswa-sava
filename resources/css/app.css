@@ -122,7 +122,8 @@
 }
 
 .hero-group-category-1 {
-    @apply grid grid-cols-4 sm:grid-cols-6 grid-rows-2 overflow-x-auto w-full h-fit items-start gap-[24px];
+    @apply grid overflow-x-auto w-full h-fit items-start gap-[24px];
+    grid-template-columns: repeat(var(--category-cols, 6), minmax(80px, 1fr));
 }
 /* body - end */
 
