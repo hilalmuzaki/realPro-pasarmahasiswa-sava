@@ -65,7 +65,7 @@ export default function Primary() {
                                     <span className="inline-flex rounded-md">
                                         <button
                                             type="button"
-                                            className="nav-link-1"
+                                            className="nav-link-2"
                                         >
                                             {user.name}
 
