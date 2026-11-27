@@ -7,7 +7,7 @@ export default function AuthenticatedLayout({ header, children }) {
         <div className="min-h-screen bg-white1 text-black1">
             <PrimaryNav />
 
-            <main>{children}</main>
+            <main className="top-section-parent-1">{children}</main>
         </div>
     );
 }
