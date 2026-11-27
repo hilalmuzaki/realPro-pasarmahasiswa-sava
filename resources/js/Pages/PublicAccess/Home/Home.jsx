@@ -11,7 +11,7 @@ export default function Home() {
             <Hero />
 
             <div className="section-parent-1 -mt-14">
-                <PostsList className="" />
+                <PostsList />
             </div>
         </AuthenticatedLayout>
     );
