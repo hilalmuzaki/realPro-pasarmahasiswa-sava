@@ -20,23 +20,23 @@
 }
 
 .notes-green-1 {
-    @apply text-[12px] leading-[16px] text-green2 dark:text-green1;
+    @apply text-[12px] leading-[16px] text-green2;
 }
 
 .notes-red-1 {
-    @apply text-[12px] leading-[16px] text-red2 dark:text-red1;
+    @apply text-[12px] leading-[16px] text-red2;
 }
 
 .info-1 {
-    @apply text-[10px] sm:text-[11px] lg:text-[12px] opacity-70 dark:opacity-50;
+    @apply text-[10px] sm:text-[11px] lg:text-[12px] opacity-70;
 }
 
 .info-green-1 {
-    @apply text-[10px] sm:text-[11px] lg:text-[12px] text-green2 dark:text-green1 opacity-70 dark:opacity-50;
+    @apply text-[10px] sm:text-[11px] lg:text-[12px] text-green2 opacity-70;
 }
 
 .info-red-1 {
-    @apply text-[10px] sm:text-[11px] lg:text-[12px] text-red2 dark:text-red1 opacity-70 dark:opacity-50;
+    @apply text-[10px] sm:text-[11px] lg:text-[12px] text-red2 opacity-70;
 }
 /* text - end */
 
@@ -150,11 +150,11 @@
 }
 
 .card-parent-2 {
-    @apply flex flex-col w-full h-fit p-[24px] gap-[24px] self-start bg-primary/5 dark:bg-primary/15 text-black1 dark:text-white1 rounded-2xl lg:rounded-3xl;
+    @apply flex flex-col w-full h-fit p-[24px] gap-[24px] self-start bg-primary/5 text-black1 rounded-2xl lg:rounded-3xl;
 }
 
 .card_post-parent-1 {
-    @apply flex flex-col w-full h-fit p-[24px] gap-[24px] self-start bg-primary/10 dark:bg-primary/15 text-black1 dark:text-white1 rounded-2xl lg:rounded-3xl;
+    @apply flex flex-col w-full h-fit p-[24px] gap-[24px] self-start bg-primary/10 text-black1 rounded-2xl lg:rounded-3xl;
 }
 /* card - end */
 
@@ -164,6 +164,6 @@
 
 /* other - start */
 .rule-color-1 {
-    @apply bg-secondary/30 dark:bg-secondary/10 border-secondary/30 dark:border-secondary/10;
+    @apply bg-secondary/30 border-secondary/30;
 }
 /* other - end */
