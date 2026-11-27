@@ -6,9 +6,10 @@ use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::prefix('')->middleware('auth')->group(function () {
+Route::prefix('/')->middleware('auth')->group(function () {
     Route::get('', [PublicAccessController::class, 'home'])->name('home');
     Route::get('cart', [PublicAccessController::class, 'cart'])->name('cart');
+    Route::get('favourites', [PublicAccessController::class, 'favourites'])->name('favourites');
 });
 
 Route::get('/dashboard', function () {

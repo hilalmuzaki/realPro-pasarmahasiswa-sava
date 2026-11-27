@@ -16,4 +16,9 @@ class PublicAccessController extends Controller
     {
         return Inertia::render('PublicAccess/Cart', []);
     }
+
+    public function favourites()
+    {
+        return Inertia::render('PublicAccess/Favourites', []);
+    }
 }
