@@ -23,7 +23,7 @@ export default function Primary() {
 
     return (
         <nav className="border-b border-gray-200 bg-white1">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="border px-4 sm:px-28 lg:px-36">
                 <div className="flex justify-between">
                     <div className="flex">
                         <div className="flex shrink-0 items-center">
