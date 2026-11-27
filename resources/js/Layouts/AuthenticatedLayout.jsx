@@ -4,7 +4,7 @@ import { useState } from "react";
 
 export default function AuthenticatedLayout({ header, children }) {
     return (
-        <div className="min-h-screen bg-gray-100">
+        <div className="min-h-screen bg-white1 text-black1">
             <PrimaryNav />
 
             <main>{children}</main>
