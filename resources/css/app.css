@@ -127,6 +127,10 @@
     @apply size-6 hover:opacity-50;
 }
 
+.nav-button-icon {
+    @apply size-6 hover:opacity-50;
+}
+
 .parent-button-fit-1 {
     @apply flex flex-col w-fit h-fit rounded-lg lg:rounded-xl px-[16px] py-[8px] bg-primary text-white1/80 hover:opacity-60;
 }
