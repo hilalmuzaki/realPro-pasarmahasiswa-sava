@@ -19,6 +19,7 @@ class RegistrationTest extends TestCase
     public function test_new_users_can_register(): void
     {
         $response = $this->post('/register', [
+            'username' => 'test_user',
             'name' => 'Test User',
             'email' => 'test@example.com',
             'password' => 'password',
@@ -26,6 +27,24 @@ class RegistrationTest extends TestCase
         ]);
 
         $this->assertAuthenticated();
-        $response->assertRedirect(route('dashboard', absolute: false));
+        $this->assertDatabaseHas('users', [
+            'username' => 'test_user',
+            'email' => 'test@example.com',
+        ]);
+        $response->assertRedirect(route('home', absolute: false));
+    }
+
+    public function test_registration_validates_username_rules(): void
+    {
+        $response = $this->post('/register', [
+            'username' => 'Invalid Username!',
+            'name' => 'Test User',
+            'email' => 'test2@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ]);
+
+        $response->assertSessionHasErrors('username');
+        $this->assertGuest();
     }
 }
