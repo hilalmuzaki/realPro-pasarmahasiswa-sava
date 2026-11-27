@@ -17,7 +17,7 @@ export default {
             },
             colors: {
                 primary: "#3101ac",
-                secondary: "#7aeaf2",
+                secondary: "#ffd900",
                 black1: "#000000",
                 white1: "#ffffff",
                 green1: "#0be102",
