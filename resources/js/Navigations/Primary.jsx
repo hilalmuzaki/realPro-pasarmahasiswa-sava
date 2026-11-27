@@ -145,8 +145,8 @@ export default function Primary() {
                     </div>
                 </div>
 
-                <div className="flex justify-between items-center mb-3">
-                    <div className="grid w-full sm:grid-cols-3 gap-5 items-center">
+                <div className="flex justify-between items-center gap-2 mb-3">
+                    <div className="grid w-full sm:grid-cols-3 gap-2 items-center">
                         <div className="sm:col-span-2">
                             <TextInput className="w-full border-black1/30 dark:border-black1/30" placeholder="Cari Barang di sini" />
                         </div>
@@ -157,7 +157,7 @@ export default function Primary() {
                     </div>
                     <div className="flex items-center">
                         <div className="hidden lg:flex">
-                            <CTAPrimaryButton className="ms-4">Cari</CTAPrimaryButton>
+                            <CTAPrimaryButton className="">Cari</CTAPrimaryButton>
                         </div>
                     </div>
                 </div>
