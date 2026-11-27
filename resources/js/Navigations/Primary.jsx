@@ -59,7 +59,7 @@ export default function Primary() {
                     </div>
 
                     <div className="hidden sm:ms-6 sm:flex sm:items-center">
-                        <div className="flex items-center relative ms-3">
+                        <div className="flex items-center gap-2 relative ms-3">
                             <Dropdown>
                                 <Dropdown.Trigger>
                                     <span className="inline-flex rounded-md">
@@ -99,7 +99,7 @@ export default function Primary() {
                                 </Dropdown.Content>
                             </Dropdown>
 
-                            <CTASecondaryButton className="">Jual Barang</CTASecondaryButton>
+                            <CTASecondaryButton className="text-xs">Jual Barang</CTASecondaryButton>
                         </div>
                     </div>
 

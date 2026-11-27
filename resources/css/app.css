@@ -136,7 +136,7 @@
 }
 
 .parent-cta-2 {
-    @apply flex flex-col w-fit h-fit bg-transparent border border-secondary rounded-lg lg:rounded-xl px-[16px] py-[8px] text-black1 dark:text-white1 hover:bg-secondary hover:text-black1/80;
+    @apply flex flex-col w-fit h-fit bg-transparent border border-secondary rounded-lg lg:rounded-xl px-[16px] py-[8px] hover:bg-secondary hover:text-black1/80;
 }
 /* button - end */
 
