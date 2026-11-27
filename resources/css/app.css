@@ -120,6 +120,10 @@
 .div-grid-cols-124-1 {
     @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 w-full h-fit items-start gap-[24px];
 }
+
+.hero-group-category-1 {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 w-full h-fit items-start gap-[24px];
+}
 /* body - end */
 
 /* button - start */
