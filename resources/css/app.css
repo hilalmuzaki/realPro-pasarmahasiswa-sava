@@ -105,6 +105,10 @@
     @apply flex flex-row w-full h-fit gap-[8px];
 }
 
+.div-grid-cols-234-1 {
+    @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 w-full h-fit items-start gap-[24px];
+}
+
 .div-grid-cols-112-1 {
     @apply grid grid-cols-1 lg:grid-cols-2 w-full h-fit items-start gap-[24px];
 }
