@@ -86,7 +86,7 @@
 
 /* body - start */
 .top-section-parent-1 {
-    @apply flex flex-col w-full pt-20 sm:pt-24 pb-20 px-4 sm:px-28 lg:px-36 gap-[48px] sm:gap-[64px] lg:gap-[80px] overflow-auto;
+    @apply flex flex-col w-full pb-20 px-4 sm:px-28 lg:px-36 gap-[48px] sm:gap-[64px] lg:gap-[80px] overflow-auto;
 }
 
 .hero_section-parent-1 {
