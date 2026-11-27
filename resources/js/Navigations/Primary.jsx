@@ -1,7 +1,10 @@
 import ApplicationLogo from "@/Components/ApplicationLogo";
 import Dropdown from "@/Components/Dropdown";
 import NavLink from "@/Components/NavLink";
+import PrimaryButton from "@/Components/PrimaryButton";
 import ResponsiveNavLink from "@/Components/ResponsiveNavLink";
+import SecondaryButton from "@/Components/SecondaryButton";
+import TextInput from "@/Components/TextInput";
 import { Link, usePage } from "@inertiajs/react";
 import { useState } from "react";
 
@@ -54,7 +57,7 @@ export default function Primary() {
                     </div>
 
                     <div className="hidden sm:ms-6 sm:flex sm:items-center">
-                        <div className="relative ms-3">
+                        <div className="flex relative ms-3">
                             <Dropdown>
                                 <Dropdown.Trigger>
                                     <span className="inline-flex rounded-md">
@@ -93,6 +96,8 @@ export default function Primary() {
                                     </Dropdown.Link>
                                 </Dropdown.Content>
                             </Dropdown>
+
+                            <SecondaryButton className="">Jual Barang</SecondaryButton>
                         </div>
                     </div>
 
@@ -135,6 +140,23 @@ export default function Primary() {
                                 />
                             </svg>
                         </button>
+                    </div>
+                </div>
+
+                <div className="flex justify-between items-center mb-3">
+                    <div className="grid w-full sm:grid-cols-3 gap-5 items-center">
+                        <div className="sm:col-span-2">
+                            <TextInput className="w-full" />
+                        </div>
+
+                        <div className="hidden sm:flex">
+                            <TextInput className="w-full" />
+                        </div>
+                    </div>
+                    <div className="flex items-center">
+                        <div className="hidden lg:flex">
+                            <PrimaryButton className="ms-4">Cari</PrimaryButton>
+                        </div>
                     </div>
                 </div>
             </div>
