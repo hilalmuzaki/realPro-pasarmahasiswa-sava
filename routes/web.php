@@ -8,6 +8,7 @@ use Inertia\Inertia;
 
 Route::prefix('')->middleware('auth')->group(function () {
     Route::get('', [PublicAccessController::class, 'home'])->name('home');
+    Route::get('cart', [PublicAccessController::class, 'cart'])->name('cart');
 });
 
 Route::get('/dashboard', function () {
