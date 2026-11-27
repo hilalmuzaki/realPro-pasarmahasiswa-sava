@@ -167,7 +167,7 @@
 }
 
 .card-parent-2 {
-    @apply flex flex-col w-full h-fit p-[24px] gap-[24px] self-start bg-primary/5 text-black1 rounded-2xl lg:rounded-3xl;
+    @apply flex flex-col w-full h-fit p-[24px] gap-[24px] self-start border border-primary text-black1 rounded-2xl lg:rounded-3xl;
 }
 
 .card_post-parent-1 {
