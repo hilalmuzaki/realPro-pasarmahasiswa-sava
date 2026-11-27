@@ -148,11 +148,11 @@ export default function Primary() {
                 <div className="flex justify-between items-center mb-3">
                     <div className="grid w-full sm:grid-cols-3 gap-5 items-center">
                         <div className="sm:col-span-2">
-                            <TextInput className="w-full" />
+                            <TextInput className="w-full border-black1/30 dark:border-black1/30" />
                         </div>
 
                         <div className="hidden sm:flex">
-                            <TextInput className="w-full" />
+                            <TextInput className="w-full border-black1/30 dark:border-black1/30" />
                         </div>
                     </div>
                     <div className="flex items-center">
