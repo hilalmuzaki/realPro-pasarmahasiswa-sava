@@ -60,7 +60,7 @@ export default function Primary() {
                     </div>
 
                     <div className="hidden sm:ms-6 sm:flex sm:items-center">
-                        <div className="flex items-center gap-2 relative ms-3">
+                        <div className="flex items-center gap-3 relative ms-3">
                             <Link href={route('cart')}>
                                 <ShoppingCartIcon className="size-5" />
                             </Link>
