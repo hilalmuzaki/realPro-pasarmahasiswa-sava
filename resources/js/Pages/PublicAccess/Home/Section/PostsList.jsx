@@ -5,7 +5,7 @@ export default function PostsList() {
                 <h2 className="title-1 font-bold text-center">
                     Get items at low prices here
                 </h2>
-                <div className="div-grid-cols-234-1">
+                <div className="div-grid-cols-245-1">
                     <div className="card_post-parent-1">
                         <img
                             src="/images/contoh.jpeg"
