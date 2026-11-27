@@ -22,7 +22,7 @@ export default function Primary() {
         useState(false);
 
     return (
-        <nav className="border-b border-gray-200 bg-white1">
+        <nav className="border-b border-gray-200 bg-white1 fixed w-full z-[999990]">
             <div className="border px-4 sm:px-28 lg:px-36">
                 <div className="flex justify-between">
                     <div className="flex">

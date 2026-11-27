@@ -90,7 +90,7 @@
 }
 
 .hero_section-parent-1 {
-    @apply flex flex-col w-full pt-5 pb-10 px-4 sm:px-28 lg:px-36 gap-[48px] sm:gap-[64px] lg:gap-[80px] overflow-auto bg-primary text-white1 fill-white1 rounded-bl-[10%] rounded-br-[10%] sm:rounded-bl-[15%] sm:rounded-br-[15%];
+    @apply flex flex-col w-full pt-36 pb-10 px-4 sm:px-28 lg:px-36 gap-[48px] sm:gap-[64px] lg:gap-[80px] overflow-auto bg-primary text-white1 fill-white1 rounded-bl-[10%] rounded-br-[10%] sm:rounded-bl-[15%] sm:rounded-br-[15%];
 }
 
 .section-parent-1 {
