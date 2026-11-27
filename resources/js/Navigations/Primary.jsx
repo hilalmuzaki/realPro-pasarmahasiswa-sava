@@ -70,7 +70,7 @@ export default function Primary() {
                             </Link>
 
                             <Link href={route("notification")}>
-                                <BellAlertIcon className="size-5" />
+                                <BellAlertIcon className="nav-button-icon" />
                             </Link>
 
                             <Dropdown>
