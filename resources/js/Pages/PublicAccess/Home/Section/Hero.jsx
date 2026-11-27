@@ -1,19 +1,33 @@
-import { ComputerDesktopIcon, DevicePhoneMobileIcon, DeviceTabletIcon, ServerIcon } from "@heroicons/react/24/outline";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+    Bathtub01Icon,
+    BlushBrush01Icon,
+    ComputerIcon,
+    CookingPotIcon,
+    Dress01Icon,
+    DropperIcon,
+    HeadphonesIcon,
+    PerfumeIcon,
+    SmartPhone01Icon,
+    Sofa01Icon,
+    TShirtIcon,
+    Tablet01Icon,
+} from "@hugeicons/core-free-icons";
 import CardCategory from "@/Components/CardCategory";
 
 const categories = [
-    { icon: <DevicePhoneMobileIcon className="size-10" />, label: "HP" },
-    { icon: <DeviceTabletIcon className="size-10" />, label: "Tablet" },
-    { icon: <ComputerDesktopIcon className="size-10" />, label: "Desktop" },
-    { icon: <ServerIcon className="size-10" />, label: "Accessories" },
-    { icon: <DevicePhoneMobileIcon className="size-10" />, label: "Pakaian Pria" },
-    { icon: <DevicePhoneMobileIcon className="size-10" />, label: "Pakaian Wanita" },
-    { icon: <DevicePhoneMobileIcon className="size-10" />, label: "Peralatan Mandi" },
-    { icon: <DevicePhoneMobileIcon className="size-10" />, label: "Skincare" },
-    { icon: <DevicePhoneMobileIcon className="size-10" />, label: "Makeup" },
-    { icon: <DevicePhoneMobileIcon className="size-10" />, label: "Parfum" },
-    { icon: <DevicePhoneMobileIcon className="size-10" />, label: "Furnitur" },
-    { icon: <DevicePhoneMobileIcon className="size-10" />, label: "Alat Masak" },
+    { icon: SmartPhone01Icon, label: "HP" },
+    { icon: Tablet01Icon, label: "Tablet" },
+    { icon: ComputerIcon, label: "Desktop" },
+    { icon: HeadphonesIcon, label: "Accessories" },
+    { icon: TShirtIcon, label: "Pakaian Pria" },
+    { icon: Dress01Icon, label: "Pakaian Wanita" },
+    { icon: Bathtub01Icon, label: "Peralatan Mandi" },
+    { icon: DropperIcon, label: "Skincare" },
+    { icon: BlushBrush01Icon, label: "Makeup" },
+    { icon: PerfumeIcon, label: "Parfum" },
+    { icon: Sofa01Icon, label: "Furnitur" },
+    { icon: CookingPotIcon, label: "Alat Masak" },
 ];
 
 export default function Hero() {
@@ -28,7 +42,14 @@ export default function Hero() {
                 {categories.map((category) => (
                     <CardCategory
                         key={category.label}
-                        icon={category.icon}
+                        icon={
+                            <HugeiconsIcon
+                                icon={category.icon}
+                                size={40}
+                                strokeWidth={1.5}
+                                className="size-10"
+                            />
+                        }
                         label={category.label}
                     />
                 ))}
