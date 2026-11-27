@@ -1,4 +1,6 @@
 import ApplicationLogo from "@/Components/ApplicationLogo";
+import CTAPrimaryButton from "@/Components/CTAPrimaryButton";
+import CTASecondaryButton from "@/Components/CTASecondaryButton";
 import Dropdown from "@/Components/Dropdown";
 import NavLink from "@/Components/NavLink";
 import PrimaryButton from "@/Components/PrimaryButton";
@@ -57,7 +59,7 @@ export default function Primary() {
                     </div>
 
                     <div className="hidden sm:ms-6 sm:flex sm:items-center">
-                        <div className="flex relative ms-3">
+                        <div className="flex items-center relative ms-3">
                             <Dropdown>
                                 <Dropdown.Trigger>
                                     <span className="inline-flex rounded-md">
@@ -97,7 +99,7 @@ export default function Primary() {
                                 </Dropdown.Content>
                             </Dropdown>
 
-                            <SecondaryButton className="">Jual Barang</SecondaryButton>
+                            <CTASecondaryButton className="">Jual Barang</CTASecondaryButton>
                         </div>
                     </div>
 
@@ -155,7 +157,7 @@ export default function Primary() {
                     </div>
                     <div className="flex items-center">
                         <div className="hidden lg:flex">
-                            <PrimaryButton className="ms-4">Cari</PrimaryButton>
+                            <CTAPrimaryButton className="ms-4">Cari</CTAPrimaryButton>
                         </div>
                     </div>
                 </div>
