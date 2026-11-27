@@ -9,7 +9,7 @@ import SecondaryButton from "@/Components/SecondaryButton";
 import TextInput from "@/Components/TextInput";
 import { Link, usePage } from "@inertiajs/react";
 import { useState } from "react";
-import { ShoppingCartIcon, BellAlertIcon } from "@heroicons/react/24/solid";
+import { HeartIcon, ShoppingCartIcon, BellAlertIcon } from "@heroicons/react/24/solid";
 
 export default function Primary() {
     const user = usePage().props.auth.user;
@@ -61,6 +61,10 @@ export default function Primary() {
 
                     <div className="hidden sm:ms-6 sm:flex sm:items-center">
                         <div className="flex items-center gap-3 relative ms-3">
+                            <Link href={route("favourites")}>
+                                <HeartIcon className="size-5" />
+                            </Link>
+
                             <Link href={route("cart")}>
                                 <ShoppingCartIcon className="size-5" />
                             </Link>
