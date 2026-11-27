@@ -1,11 +1,11 @@
-import { DevicePhoneMobileIcon } from "@heroicons/react/24/outline";
+import { ComputerDesktopIcon, DevicePhoneMobileIcon, DeviceTabletIcon, ServerIcon } from "@heroicons/react/24/outline";
 import CardCategory from "@/Components/CardCategory";
 
 const categories = [
     { icon: <DevicePhoneMobileIcon className="size-10" />, label: "HP" },
-    { icon: <DevicePhoneMobileIcon className="size-10" />, label: "Tablet" },
-    { icon: <DevicePhoneMobileIcon className="size-10" />, label: "Desktop" },
-    { icon: <DevicePhoneMobileIcon className="size-10" />, label: "Accessories" },
+    { icon: <DeviceTabletIcon className="size-10" />, label: "Tablet" },
+    { icon: <ComputerDesktopIcon className="size-10" />, label: "Desktop" },
+    { icon: <ServerIcon className="size-10" />, label: "Accessories" },
     { icon: <DevicePhoneMobileIcon className="size-10" />, label: "Pakaian Pria" },
     { icon: <DevicePhoneMobileIcon className="size-10" />, label: "Pakaian Wanita" },
     { icon: <DevicePhoneMobileIcon className="size-10" />, label: "Peralatan Mandi" },
