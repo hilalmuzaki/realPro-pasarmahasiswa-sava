@@ -99,7 +99,7 @@ export default function Primary() {
                                 </Dropdown.Content>
                             </Dropdown>
 
-                            <CTASecondaryButton className="text-xs">Jual Barang</CTASecondaryButton>
+                            <Link href="/admin" className="parent-cta-2 font-bold text-sm">Jual Barang</Link>
                         </div>
                     </div>
 
