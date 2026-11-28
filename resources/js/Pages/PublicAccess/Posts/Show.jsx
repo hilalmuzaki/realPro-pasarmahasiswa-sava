@@ -6,7 +6,12 @@ import Section3 from "./Section/Section3";
 import Section4 from "./Section/Section4";
 import Section5 from "./Section/Section5";
 
-export default function Show({ post, authUser, isFavourite = false, isInCart = false }) {
+export default function Show({
+    post,
+    authUser,
+    isFavourite = false,
+    isInCart = false,
+}) {
     const userAddress = authUser?.address
         ? (() => {
               try {
@@ -53,8 +58,18 @@ export default function Show({ post, authUser, isFavourite = false, isInCart = f
 
                     {/* cols-5 row: Section2 (3 cols) + Section5 (2 cols) */}
                     <div className="grid grid-cols-5 gap-6">
-                        <div className="col-span-3">
+                        <div className="flex flex-col col-span-3 gap-4">
                             <Section2 title={post.title} price={post.price} />
+                            <Section3
+                                postId={post.id}
+                                sellerName={post.seller.name}
+                                postTitle={post.title}
+                                userAddress={userAddress}
+                                isFavourite={isFavourite}
+                                isInCart={isInCart}
+                                isAuthenticated={isAuthenticated}
+                            />
+                            <Section4 seller={post.seller} />
                         </div>
                         <div className="col-span-2">
                             <Section5
@@ -64,17 +79,6 @@ export default function Show({ post, authUser, isFavourite = false, isInCart = f
                             />
                         </div>
                     </div>
-
-                    <Section3
-                        postId={post.id}
-                        sellerName={post.seller.name}
-                        postTitle={post.title}
-                        userAddress={userAddress}
-                        isFavourite={isFavourite}
-                        isInCart={isInCart}
-                        isAuthenticated={isAuthenticated}
-                    />
-                    <Section4 seller={post.seller} />
                 </div>
 
                 {/* ── DESKTOP (lg): cols-5 ── */}
@@ -86,7 +90,16 @@ export default function Show({ post, authUser, isFavourite = false, isInCart = f
                             photos={post.photos}
                         />
                     </div>
-                    <div className="col-span-2">
+                    <div className="flex flex-col col-span-2 gap-5">
+                        <Section3
+                            postId={post.id}
+                            sellerName={post.seller.name}
+                            postTitle={post.title}
+                            userAddress={userAddress}
+                            isFavourite={isFavourite}
+                            isInCart={isInCart}
+                            isAuthenticated={isAuthenticated}
+                        />
                         <Section5
                             category={post.category}
                             subCategory={post.sub_category}
@@ -97,19 +110,6 @@ export default function Show({ post, authUser, isFavourite = false, isInCart = f
                     {/* Row 2: Section2 (3 cols) */}
                     <div className="col-span-3">
                         <Section2 title={post.title} price={post.price} />
-                    </div>
-
-                    {/* Row 3: Section3 (3 cols) */}
-                    <div className="col-span-3">
-                        <Section3
-                            postId={post.id}
-                            sellerName={post.seller.name}
-                            postTitle={post.title}
-                            userAddress={userAddress}
-                            isFavourite={isFavourite}
-                            isInCart={isInCart}
-                            isAuthenticated={isAuthenticated}
-                        />
                     </div>
 
                     {/* Row 4: Section4 (3 cols) */}
