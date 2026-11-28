@@ -21,14 +21,14 @@ export default function Section4({ seller }) {
         : "Address not provided";
 
     return (
-        <div className="flex flex-col gap-2 rounded-2xl bg-white1 p-4 shadow-sm">
-            <h3 className="font-bold text-black1">Seller Information</h3>
+        <div className="div-context-child-1">
+            <h3 className="notes-1">Seller Information:</h3>
             <div className="flex flex-col gap-1">
-                <p className="font-semibold text-black1">{seller?.name}</p>
-                <p className="text-sm text-black1 opacity-60">
+                <p className="body-1 font-bold text-black1">{seller?.name}</p>
+                <p className="info-1">
                     @{seller?.username}
                 </p>
-                <p className="text-sm text-black1 opacity-70">{address}</p>
+                <p className="notes-1">{address}</p>
             </div>
         </div>
     );
