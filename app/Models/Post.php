@@ -10,7 +10,7 @@ class Post extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $fillable = ['internal_user_id', 'user_id', 'thumbnail', 'title', 'slug', 'price', 'description', ];
+    protected $fillable = ['seller_id', 'user_id', 'thumbnail', 'title', 'slug', 'price', 'description', ];
 
     public function seller()
     {
