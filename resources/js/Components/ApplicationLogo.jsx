@@ -1,5 +1,11 @@
-export default function ApplicationLogo(props) {
+export default function ApplicationLogo({ className = "", ...props }) {
     return (
-        <img src="/images/logo-pasar-mahasiswa.webp" alt="" />
+        <img
+            {...props}
+            src="/images/logo-pasar-mahasiswa.webp"
+            title="Pasar Mahasiswa"
+            alt="Pasar Mahasiswa"
+            className={className}
+        />
     );
 }

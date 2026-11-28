@@ -72,7 +72,7 @@ export default function Primary() {
                     <div className="flex">
                         <div className="flex shrink-0 items-center">
                             <Link href={route("home")}>
-                                <ApplicationLogo className="block h-7 w-auto" />
+                                <ApplicationLogo className="flex w-16 sm:w-[72px] lg:w-[92px] h-auto" />
                             </Link>
                         </div>
 
