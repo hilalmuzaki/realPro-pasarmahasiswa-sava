@@ -36,14 +36,97 @@ class PublicAccessController extends Controller
         ]);
     }
 
-    public function cart()
+    public function cart(Request $request)
     {
-        return Inertia::render('PublicAccess/Cart', []);
+        $user = $request->user();
+        $entries = $user->getCartEntries();
+        $postIds = array_column($entries, 'post_id');
+
+        $postsById = $postIds === []
+            ? collect()
+            : Post::with('seller')
+                ->whereIn('id', $postIds)
+                ->get()
+                ->keyBy('id');
+
+        $cartItems = collect($entries)
+            ->map(function (array $entry) use ($postsById) {
+                $post = $postsById->get($entry['post_id']);
+
+                if (!$post) {
+                    return null;
+                }
+
+                return [
+                    'id' => $post->id,
+                    'title' => $post->title,
+                    'slug' => $post->slug,
+                    'price' => $post->price,
+                    'thumbnail' => $post->thumbnail ? asset('storage/' . $post->thumbnail) : null,
+                    'category' => $post->category,
+                    'sub_category' => $post->sub_category,
+                    'quantity' => $entry['quantity'],
+                    'subtotal' => $post->price * $entry['quantity'],
+                    'seller' => [
+                        'name' => $post->seller->name,
+                        'username' => $post->seller->username,
+                        'address' => $post->seller->address,
+                    ],
+                ];
+            })
+            ->filter()
+            ->values()
+            ->all();
+
+        return Inertia::render('PublicAccess/Cart', [
+            'cartItems' => $cartItems,
+            'userAddress' => $user->address,
+        ]);
     }
 
-    public function favourites()
+    public function favourites(Request $request)
     {
-        return Inertia::render('PublicAccess/Favourites', []);
+        $user = $request->user();
+        $favouriteIds = $user->getFavouritePostIds();
+
+        $postsById = $favouriteIds === []
+            ? collect()
+            : Post::with('seller')
+                ->whereIn('id', $favouriteIds)
+                ->get()
+                ->keyBy('id');
+
+        $posts = collect($favouriteIds)
+            ->map(function (int $postId) use ($postsById, $user) {
+                $post = $postsById->get($postId);
+
+                if (!$post) {
+                    return null;
+                }
+
+                return [
+                    'id' => $post->id,
+                    'title' => $post->title,
+                    'slug' => $post->slug,
+                    'price' => $post->price,
+                    'thumbnail' => $post->thumbnail ? asset('storage/' . $post->thumbnail) : null,
+                    'category' => $post->category,
+                    'sub_category' => $post->sub_category,
+                    'in_cart' => $user->hasInCart($post->id),
+                    'seller' => [
+                        'name' => $post->seller->name,
+                        'username' => $post->seller->username,
+                        'address' => $post->seller->address,
+                    ],
+                ];
+            })
+            ->filter()
+            ->values()
+            ->all();
+
+        return Inertia::render('PublicAccess/Favourites', [
+            'posts' => $posts,
+        ]);
     }
 
     public function search(Request $request)

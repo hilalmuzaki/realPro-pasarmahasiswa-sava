@@ -10,13 +10,21 @@ import {
     HeartIcon,
     ShoppingCartIcon,
 } from "@heroicons/react/24/outline";
+import {
+    HeartIcon as HeartIconSolid,
+    ShoppingCartIcon as ShoppingCartIconSolid,
+} from "@heroicons/react/24/solid";
 
 const categories = ["Electronics", "Fashion", "Personal Care", "Living"];
 
 export default function Primary() {
     const page = usePage();
     const user = page.props.auth?.user;
+    const favouritesCount = page.props.auth?.favouritesCount ?? 0;
+    const cartCount = page.props.auth?.cartCount ?? 0;
     const filters = page.props.filters ?? {};
+    const isFavouritesActive = route().current("favourites");
+    const isCartActive = route().current("cart");
     const [showingNavigationDropdown, setShowingNavigationDropdown] =
         useState(false);
     const [searchTerm, setSearchTerm] = useState(filters.query ?? "");
@@ -122,15 +130,61 @@ export default function Primary() {
                                 <div className="flex items-center gap-1">
                                     <Link
                                         href={route("favourites")}
-                                        className="nav-button-icon-parent"
+                                        title="Favourites"
+                                        aria-label="Favourites"
+                                        className={`nav-button-icon-parent relative inline-flex ${
+                                            isFavouritesActive
+                                                ? "bg-secondary text-black1"
+                                                : "text-black1"
+                                        }`}
                                     >
-                                        <HeartIcon className="nav-button-icon-child" />
+                                        {isFavouritesActive ? (
+                                            <HeartIconSolid
+                                                className="nav-button-icon-child text-red1"
+                                                title="Favourites"
+                                            />
+                                        ) : (
+                                            <HeartIcon
+                                                className="nav-button-icon-child"
+                                                title="Favourites"
+                                            />
+                                        )}
+                                        {favouritesCount > 0 && (
+                                            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold leading-none text-white1">
+                                                {favouritesCount > 99
+                                                    ? "99+"
+                                                    : favouritesCount}
+                                            </span>
+                                        )}
                                     </Link>
                                     <Link
                                         href={route("cart")}
-                                        className="nav-button-icon-parent"
+                                        title="Shopping Cart"
+                                        aria-label="Shopping Cart"
+                                        className={`nav-button-icon-parent relative inline-flex ${
+                                            isCartActive
+                                                ? "bg-secondary text-black1"
+                                                : "text-black1"
+                                        }`}
                                     >
-                                        <ShoppingCartIcon className="nav-button-icon-child" />
+                                        {isCartActive ? (
+                                            <ShoppingCartIconSolid
+                                                className="nav-button-icon-child text-primary"
+                                                title="Shopping Cart"
+                                            />
+                                        ) : (
+                                            <ShoppingCartIcon
+                                                className="nav-button-icon-child"
+                                                title="Shopping Cart"
+                                            />
+                                        )}
+                                        {cartCount > 0 && (
+                                            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold leading-none text-white1">
+                                                {cartCount > 99
+                                                    ? "99+"
+                                                    : cartCount}
+                                            </span>
+                                        )}
                                     </Link>
                                 </div>
 
@@ -322,11 +376,31 @@ export default function Primary() {
                             <ResponsiveNavLink href={route("profile.edit")}>
                                 Profile
                             </ResponsiveNavLink>
-                            <ResponsiveNavLink href={route("favourites")}>
-                                Favourites
+                            <ResponsiveNavLink
+                                href={route("favourites")}
+                                active={isFavouritesActive}
+                            >
+                                <span className="flex items-center justify-between gap-2">
+                                    <span>Favourites</span>
+                                    {favouritesCount > 0 && (
+                                        <span className="inline-flex items-center justify-center rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-white1">
+                                            {favouritesCount}
+                                        </span>
+                                    )}
+                                </span>
                             </ResponsiveNavLink>
-                            <ResponsiveNavLink href={route("cart")}>
-                                Shopping Cart
+                            <ResponsiveNavLink
+                                href={route("cart")}
+                                active={isCartActive}
+                            >
+                                <span className="flex items-center justify-between gap-2">
+                                    <span>Shopping Cart</span>
+                                    {cartCount > 0 && (
+                                        <span className="inline-flex items-center justify-center rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-white1">
+                                            {cartCount}
+                                        </span>
+                                    )}
+                                </span>
                             </ResponsiveNavLink>
                             <ResponsiveNavLink
                                 method="post"

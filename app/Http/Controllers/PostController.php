@@ -21,6 +21,7 @@ class PostController extends Controller
         }
 
         $post->load('seller');
+        $user = Auth::user();
 
         return Inertia::render('PublicAccess/Posts/Show', [
             'post' => [
@@ -39,10 +40,12 @@ class PostController extends Controller
                     'address'  => $post->seller->address,
                 ],
             ],
-            'authUser' => Auth::check() ? [
-                'name'    => Auth::user()->name,
-                'address' => Auth::user()->address,
+            'authUser' => $user ? [
+                'name'    => $user->name,
+                'address' => $user->address,
             ] : null,
+            'isFavourite' => $user ? $user->hasFavourite($post->id) : false,
+            'isInCart' => $user ? $user->hasInCart($post->id) : false,
         ]);
     }
 }

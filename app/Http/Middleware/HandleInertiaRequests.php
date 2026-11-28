@@ -29,10 +29,14 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $user = $request->user();
+
         return [
             ...parent::share($request),
             'auth' => [
-                'user' => $request->user(),
+                'user' => $user,
+                'favouritesCount' => $user ? $user->activeFavouriteCount() : 0,
+                'cartCount' => $user ? $user->activeCartItemCount() : 0,
             ],
             'flash' => [
                 'notification' => fn () => $request->session()->get('notification'),

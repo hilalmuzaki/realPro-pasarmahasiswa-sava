@@ -6,7 +6,7 @@ import Section3 from "./Section/Section3";
 import Section4 from "./Section/Section4";
 import Section5 from "./Section/Section5";
 
-export default function Show({ post, authUser }) {
+export default function Show({ post, authUser, isFavourite = false, isInCart = false }) {
     const userAddress = authUser?.address
         ? (() => {
               try {
@@ -19,6 +19,8 @@ export default function Show({ post, authUser }) {
           })()
         : null;
 
+    const isAuthenticated = Boolean(authUser);
+
     return (
         <AuthenticatedLayout>
             <Head title={post.title} />
@@ -29,9 +31,13 @@ export default function Show({ post, authUser }) {
                     <Section1 thumbnail={post.thumbnail} photos={post.photos} />
                     <Section2 title={post.title} price={post.price} />
                     <Section3
+                        postId={post.id}
                         sellerName={post.seller.name}
                         postTitle={post.title}
                         userAddress={userAddress}
+                        isFavourite={isFavourite}
+                        isInCart={isInCart}
+                        isAuthenticated={isAuthenticated}
                     />
                     <Section4 seller={post.seller} />
                     <Section5
@@ -60,9 +66,13 @@ export default function Show({ post, authUser }) {
                     </div>
 
                     <Section3
+                        postId={post.id}
                         sellerName={post.seller.name}
                         postTitle={post.title}
                         userAddress={userAddress}
+                        isFavourite={isFavourite}
+                        isInCart={isInCart}
+                        isAuthenticated={isAuthenticated}
                     />
                     <Section4 seller={post.seller} />
                 </div>
@@ -92,9 +102,13 @@ export default function Show({ post, authUser }) {
                     {/* Row 3: Section3 (3 cols) */}
                     <div className="col-span-3">
                         <Section3
+                            postId={post.id}
                             sellerName={post.seller.name}
                             postTitle={post.title}
                             userAddress={userAddress}
+                            isFavourite={isFavourite}
+                            isInCart={isInCart}
+                            isAuthenticated={isAuthenticated}
                         />
                     </div>
 

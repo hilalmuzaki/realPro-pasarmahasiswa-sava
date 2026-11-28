@@ -19,6 +19,8 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->text('address')->nullable();
+            $table->json('carts')->nullable();
+            $table->json('favourites')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });
