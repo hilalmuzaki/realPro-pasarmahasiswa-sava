@@ -181,7 +181,10 @@ export default function Primary() {
                         </div>
 
                         <div className="hidden sm:flex">
-                            <TextInput className="w-full border-black1/30" />
+                            <TextInput
+                                className="w-full border-black1/30"
+                                placeholder="Region"
+                            />
                         </div>
                     </div>
                     <div className="flex items-center">
