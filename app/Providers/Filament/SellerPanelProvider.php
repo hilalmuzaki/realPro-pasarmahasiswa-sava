@@ -32,7 +32,7 @@ class SellerPanelProvider extends PanelProvider
             ->login(Login::class)
             ->registration(Register::class)
             ->emailVerification()
-            ->profile(SellerProfile::class)
+            ->profile(SellerProfile::class, isSimple: false)
             ->authGuard('seller')
             ->passwordReset()
             ->colors([
