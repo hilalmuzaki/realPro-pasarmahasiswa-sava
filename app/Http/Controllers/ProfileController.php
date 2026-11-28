@@ -56,6 +56,8 @@ class ProfileController extends Controller
                 'village' => $validated['address_village'] ?? '',
                 'detail' => $validated['address_detail'] ?? '',
             ], JSON_UNESCAPED_UNICODE),
+            'latitude' => $validated['latitude'],
+            'longitude' => $validated['longitude'],
         ])->save();
 
         return Redirect::route('profile.edit');

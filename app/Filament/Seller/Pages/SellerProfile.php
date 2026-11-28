@@ -68,6 +68,20 @@ class SellerProfile extends EditProfile
                             ->required()
                             ->maxLength(1000)
                             ->columnSpanFull(),
+                        TextInput::make('latitude')
+                            ->label('Latitude')
+                            ->helperText('Enter latitude in decimal degrees.')
+                            ->numeric()
+                            ->minValue(-90)
+                            ->maxValue(90)
+                            ->required(),
+                        TextInput::make('longitude')
+                            ->label('Longitude')
+                            ->helperText('Enter longitude in decimal degrees.')
+                            ->numeric()
+                            ->minValue(-180)
+                            ->maxValue(180)
+                            ->required(),
                     ]),
 
                 Section::make('Change Password')

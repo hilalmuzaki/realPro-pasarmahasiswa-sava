@@ -1,133 +1,186 @@
 import ApplicationLogo from "@/Components/ApplicationLogo";
 import CTAPrimaryButton from "@/Components/CTAPrimaryButton";
-import CTASecondaryButton from "@/Components/CTASecondaryButton";
 import Dropdown from "@/Components/Dropdown";
 import NavLink from "@/Components/NavLink";
-import PrimaryButton from "@/Components/PrimaryButton";
 import ResponsiveNavLink from "@/Components/ResponsiveNavLink";
-import SecondaryButton from "@/Components/SecondaryButton";
 import TextInput from "@/Components/TextInput";
-import { Link, usePage } from "@inertiajs/react";
-import { useState } from "react";
+import { Link, router, usePage } from "@inertiajs/react";
+import { useEffect, useState } from "react";
 import {
     HeartIcon,
     ShoppingCartIcon,
-    BellAlertIcon,
 } from "@heroicons/react/24/outline";
 
-export default function Primary() {
-    const user = usePage().props.auth.user;
+const categories = ["Electronics", "Fashion", "Personal Care", "Living"];
 
+export default function Primary() {
+    const page = usePage();
+    const user = page.props.auth?.user;
+    const filters = page.props.filters ?? {};
     const [showingNavigationDropdown, setShowingNavigationDropdown] =
         useState(false);
+    const [searchTerm, setSearchTerm] = useState(filters.query ?? "");
+    const [region, setRegion] = useState(filters.region ?? "");
+    const [suggestions, setSuggestions] = useState([]);
+    const [suggestionError, setSuggestionError] = useState("");
+
+    useEffect(() => {
+        const query = searchTerm.trim();
+
+        if (!query) {
+            setSuggestions([]);
+            setSuggestionError("");
+            return undefined;
+        }
+
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => {
+            fetch(route("search.suggestions", { query }), {
+                headers: { Accept: "application/json" },
+                signal: controller.signal,
+            })
+                .then((response) => {
+                    if (!response.ok) {
+                        throw new Error("Search suggestions could not be loaded.");
+                    }
+
+                    return response.json();
+                })
+                .then((results) => {
+                    setSuggestions(results);
+                    setSuggestionError("");
+                })
+                .catch((error) => {
+                    if (controller.signal.aborted) {
+                        return;
+                    }
+
+                    console.error(error);
+                    setSuggestions([]);
+                    setSuggestionError("Search suggestions could not be loaded.");
+                });
+        }, 250);
+
+        return () => {
+            window.clearTimeout(timeout);
+            controller.abort();
+        };
+    }, [searchTerm]);
+
+    const submitSearch = (event) => {
+        event.preventDefault();
+        setSuggestions([]);
+        router.get(
+            route("search"),
+            { query: searchTerm.trim(), region: region.trim() },
+            { preserveScroll: false },
+        );
+    };
+
+    const chooseSuggestion = (suggestion) => {
+        setSearchTerm(suggestion);
+        setSuggestions([]);
+        router.get(
+            route("search"),
+            { query: suggestion, region: region.trim() },
+            { preserveScroll: false },
+        );
+    };
+
+    const categoryHref = (category) =>
+        route("search", { category });
+    const isCategoryActive = (category) =>
+        route().current("search") && filters.category === category;
 
     return (
-        <nav className="border-b border-gray-200 bg-white1 fixed w-full z-[999990]">
+        <nav className="fixed z-[999990] w-full border-b border-black1/10 bg-white1">
             <div className="border px-4 sm:px-28 lg:px-36">
                 <div className="flex justify-between">
                     <div className="flex">
                         <div className="flex shrink-0 items-center">
                             <Link href={route("home")}>
-                                <ApplicationLogo className="block h-7 w-auto fill-current text-gray-800" />
+                                <ApplicationLogo className="block h-7 w-auto fill-current text-black1" />
                             </Link>
                         </div>
 
                         <div className="hidden items-center sm:-my-px sm:ms-10 lg:flex">
-                            <NavLink
-                                href={route("dashboard")}
-                                active={route().current("dashboard")}
-                            >
-                                Electronics
-                            </NavLink>
-
-                            <NavLink
-                                href={route("dashboard")}
-                                active={route().current("dashboard")}
-                            >
-                                Fashion
-                            </NavLink>
-
-                            <NavLink
-                                href={route("dashboard")}
-                                active={route().current("dashboard")}
-                            >
-                                Personal Care
-                            </NavLink>
-
-                            <NavLink
-                                href={route("dashboard")}
-                                active={route().current("dashboard")}
-                            >
-                                Living
-                            </NavLink>
+                            {categories.map((category) => (
+                                <NavLink
+                                    key={category}
+                                    href={categoryHref(category)}
+                                    active={isCategoryActive(category)}
+                                >
+                                    {category}
+                                </NavLink>
+                            ))}
                         </div>
                     </div>
 
-                    <div className="hidden lg:ms-6 lg:flex lg:items-center">
-                        <div className="flex items-center gap-3 relative ms-3">
-                            <div className="flex gap-1 items-center">
-                                <Link
-                                    href={route("favourites")}
-                                    className="nav-button-icon-parent"
-                                >
-                                    <HeartIcon className="nav-button-icon-child" />
-                                </Link>
+                    {user && (
+                        <div className="hidden lg:ms-6 lg:flex lg:items-center">
+                            <div className="relative ms-3 flex items-center gap-3">
+                                <div className="flex items-center gap-1">
+                                    <Link
+                                        href={route("favourites")}
+                                        className="nav-button-icon-parent"
+                                    >
+                                        <HeartIcon className="nav-button-icon-child" />
+                                    </Link>
+                                    <Link
+                                        href={route("cart")}
+                                        className="nav-button-icon-parent"
+                                    >
+                                        <ShoppingCartIcon className="nav-button-icon-child" />
+                                    </Link>
+                                </div>
+
+                                <Dropdown>
+                                    <Dropdown.Trigger>
+                                        <span className="inline-flex rounded-md">
+                                            <button
+                                                type="button"
+                                                className="nav-link-2"
+                                            >
+                                                {user.name}
+                                                <svg
+                                                    className="-me-0.5 ms-2 h-4 w-4"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    viewBox="0 0 20 20"
+                                                    fill="currentColor"
+                                                >
+                                                    <path
+                                                        fillRule="evenodd"
+                                                        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                                        clipRule="evenodd"
+                                                    />
+                                                </svg>
+                                            </button>
+                                        </span>
+                                    </Dropdown.Trigger>
+
+                                    <Dropdown.Content>
+                                        <Dropdown.Link href={route("profile.edit")}>
+                                            Profile
+                                        </Dropdown.Link>
+                                        <Dropdown.Link
+                                            href={route("logout")}
+                                            method="post"
+                                            as="button"
+                                        >
+                                            Log Out
+                                        </Dropdown.Link>
+                                    </Dropdown.Content>
+                                </Dropdown>
 
                                 <Link
-                                    href={route("cart")}
-                                    className="nav-button-icon-parent"
+                                    href="/seller"
+                                    className="parent-cta-2 font-bold text-sm"
                                 >
-                                    <ShoppingCartIcon className="nav-button-icon-child" />
+                                    Sell Products
                                 </Link>
                             </div>
-
-                            <Dropdown>
-                                <Dropdown.Trigger>
-                                    <span className="inline-flex rounded-md">
-                                        <button
-                                            type="button"
-                                            className="nav-link-2"
-                                        >
-                                            {user.name}
-
-                                            <svg
-                                                className="-me-0.5 ms-2 h-4 w-4"
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 20 20"
-                                                fill="currentColor"
-                                            >
-                                                <path
-                                                    fillRule="evenodd"
-                                                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                                    clipRule="evenodd"
-                                                />
-                                            </svg>
-                                        </button>
-                                    </span>
-                                </Dropdown.Trigger>
-
-                                <Dropdown.Content>
-                                    <Dropdown.Link href={route("profile.edit")}>
-                                        Profile
-                                    </Dropdown.Link>
-                                    <Dropdown.Link
-                                        href={route("logout")}
-                                        method="post"
-                                        as="button"
-                                    >
-                                        Log Out
-                                    </Dropdown.Link>
-                                </Dropdown.Content>
-                            </Dropdown>
-
-                            <Link
-                                href="/admin"
-                                className="parent-cta-2 font-bold text-sm"
-                            >
-                                Sell Products
-                            </Link>
                         </div>
-                    </div>
+                    )}
 
                     <div className="-me-2 flex items-center lg:hidden">
                         <button
@@ -136,7 +189,8 @@ export default function Primary() {
                                     (previousState) => !previousState,
                                 )
                             }
-                            className="inline-flex items-center justify-center rounded-md p-2 text-gray-400 transition duration-150 ease-in-out hover:bg-gray-100 hover:text-gray-500 focus:bg-gray-100 focus:text-gray-500 focus:outline-none"
+                            className="inline-flex items-center justify-center rounded-md p-2 text-black1 transition duration-150 ease-in-out hover:bg-white1 focus:bg-white1 focus:outline-none"
+                            aria-label="Toggle navigation"
                         >
                             <svg
                                 className="h-6 w-6"
@@ -171,30 +225,59 @@ export default function Primary() {
                     </div>
                 </div>
 
-                <div className="flex justify-between items-center gap-2 mb-3">
-                    <div className="grid w-full sm:grid-cols-3 gap-2 items-center">
-                        <div className="sm:col-span-2">
+                <form
+                    onSubmit={submitSearch}
+                    className="mb-3 flex items-start justify-between gap-2"
+                >
+                    <div className="grid w-full grid-cols-1 items-start gap-2 sm:grid-cols-3">
+                        <div className="relative sm:col-span-2">
                             <TextInput
                                 className="w-full border-black1/30"
                                 placeholder="Search for items here"
+                                value={searchTerm}
+                                onChange={(event) =>
+                                    setSearchTerm(event.target.value)
+                                }
+                                autoComplete="off"
+                                aria-label="Search posts"
+                                aria-expanded={suggestions.length > 0}
                             />
+                            {(suggestions.length > 0 || suggestionError) && (
+                                <div className="absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-xl border border-black1/20 bg-white1 shadow-lg">
+                                    {suggestionError ? (
+                                        <p className="px-4 py-3 text-sm text-red1">
+                                            {suggestionError}
+                                        </p>
+                                    ) : (
+                                        suggestions.map((suggestion) => (
+                                            <button
+                                                key={suggestion}
+                                                type="button"
+                                                className="block w-full px-4 py-3 text-left text-sm text-black1 hover:bg-primary hover:text-white1"
+                                                onClick={() =>
+                                                    chooseSuggestion(suggestion)
+                                                }
+                                            >
+                                                {suggestion}
+                                            </button>
+                                        ))
+                                    )}
+                                </div>
+                            )}
                         </div>
 
-                        <div className="hidden sm:flex">
-                            <TextInput
-                                className="w-full border-black1/30"
-                                placeholder="Region"
-                            />
-                        </div>
+                        <TextInput
+                            className="w-full border-black1/30"
+                            placeholder="Region"
+                            value={region}
+                            onChange={(event) => setRegion(event.target.value)}
+                            aria-label="Region"
+                        />
                     </div>
-                    <div className="flex items-center">
-                        <div className="hidden lg:flex">
-                            <CTAPrimaryButton className="">
-                                Search
-                            </CTAPrimaryButton>
-                        </div>
-                    </div>
-                </div>
+                    <CTAPrimaryButton type="submit" className="shrink-0">
+                        Search
+                    </CTAPrimaryButton>
+                </form>
             </div>
 
             <div
@@ -210,61 +293,51 @@ export default function Primary() {
                     >
                         Home
                     </ResponsiveNavLink>
-                    <ResponsiveNavLink
-                        href={route("dashboard")}
-                        active={route().current("dashboard")}
-                    >
-                        Electronics
-                    </ResponsiveNavLink>
-                    <ResponsiveNavLink
-                        href={route("dashboard")}
-                        active={route().current("dashboard")}
-                    >
-                        Fashion
-                    </ResponsiveNavLink>
-                    <ResponsiveNavLink
-                        href={route("dashboard")}
-                        active={route().current("dashboard")}
-                    >
-                        Personal Care
-                    </ResponsiveNavLink>
-                    <ResponsiveNavLink
-                        href={route("dashboard")}
-                        active={route().current("dashboard")}
-                    >
-                        Living
-                    </ResponsiveNavLink>
-                </div>
-
-                <div className="border-t border-gray-200 pb-1 pt-4">
-                    <div className="px-4">
-                        <div className="text-base font-medium text-gray-800">
-                            {user.name}
-                        </div>
-                        <div className="text-sm font-medium text-gray-500">
-                            {user.email}
-                        </div>
-                    </div>
-
-                    <div className="mt-3 space-y-1">
-                        <ResponsiveNavLink href={route("profile.edit")}>
-                            Profile
-                        </ResponsiveNavLink>
-                        <ResponsiveNavLink href={route("profile.edit")}>
-                            Favourites
-                        </ResponsiveNavLink>
-                        <ResponsiveNavLink href={route("profile.edit")}>
-                            Shopping Cart
-                        </ResponsiveNavLink>
+                    {categories.map((category) => (
                         <ResponsiveNavLink
-                            method="post"
-                            href={route("logout")}
-                            as="button"
+                            key={category}
+                            href={categoryHref(category)}
+                            active={isCategoryActive(category)}
                         >
-                            Log Out
+                            {category}
                         </ResponsiveNavLink>
-                    </div>
+                    ))}
+                    <ResponsiveNavLink href="/seller">
+                        Sell Products
+                    </ResponsiveNavLink>
                 </div>
+
+                {user && (
+                    <div className="border-t border-black1/10 pb-1 pt-4">
+                        <div className="px-4">
+                            <div className="text-base font-medium text-black1">
+                                {user.name}
+                            </div>
+                            <div className="text-sm font-medium text-black1/60">
+                                {user.email}
+                            </div>
+                        </div>
+
+                        <div className="mt-3 space-y-1">
+                            <ResponsiveNavLink href={route("profile.edit")}>
+                                Profile
+                            </ResponsiveNavLink>
+                            <ResponsiveNavLink href={route("favourites")}>
+                                Favourites
+                            </ResponsiveNavLink>
+                            <ResponsiveNavLink href={route("cart")}>
+                                Shopping Cart
+                            </ResponsiveNavLink>
+                            <ResponsiveNavLink
+                                method="post"
+                                href={route("logout")}
+                                as="button"
+                            >
+                                Log Out
+                            </ResponsiveNavLink>
+                        </div>
+                    </div>
+                )}
             </div>
         </nav>
     );

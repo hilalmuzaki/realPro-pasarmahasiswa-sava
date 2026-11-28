@@ -13,7 +13,7 @@ class Seller extends Authenticatable implements FilamentUser, MustVerifyEmail
 {
     use HasFactory, Notifiable;
 
-    protected $fillable = ['username', 'name', 'email', 'password', 'address'];
+    protected $fillable = ['username', 'name', 'email', 'password', 'address', 'latitude', 'longitude'];
 
     protected $hidden = [
         'password',
@@ -36,5 +36,12 @@ class Seller extends Authenticatable implements FilamentUser, MustVerifyEmail
     public function posts()
     {
         return $this->hasMany(Post::class, 'post');
+    }
+
+    public function hasCompleteLocation(): bool
+    {
+        return filled($this->address)
+            && is_numeric($this->latitude)
+            && is_numeric($this->longitude);
     }
 }

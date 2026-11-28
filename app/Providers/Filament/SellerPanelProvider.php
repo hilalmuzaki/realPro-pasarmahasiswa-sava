@@ -5,6 +5,7 @@ namespace App\Providers\Filament;
 use App\Filament\Seller\Pages\Auth\Login;
 use App\Filament\Seller\Pages\Auth\Register;
 use App\Filament\Seller\Pages\SellerProfile;
+use App\Http\Middleware\EnsureSellerLocationIsComplete;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -58,6 +59,7 @@ class SellerPanelProvider extends PanelProvider
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
+                EnsureSellerLocationIsComplete::class,
             ])
             ->authMiddleware([
                 Authenticate::class,

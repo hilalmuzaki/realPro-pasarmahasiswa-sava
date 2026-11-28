@@ -76,6 +76,8 @@ class ProfileTest extends TestCase
                 'address_district' => 'Coblong',
                 'address_village' => 'Dago',
                 'address_detail' => 'Jl. Ir. H. Juanda No. 10',
+                'latitude' => -6.8851,
+                'longitude' => 107.6131,
             ]);
 
         $response
@@ -91,6 +93,8 @@ class ProfileTest extends TestCase
             'village' => 'Dago',
             'detail' => 'Jl. Ir. H. Juanda No. 10',
         ], json_decode($user->address, true));
+        $this->assertEquals(-6.8851, $user->latitude);
+        $this->assertEquals(107.6131, $user->longitude);
     }
 
     public function test_profile_address_requires_all_fields(): void
@@ -109,6 +113,8 @@ class ProfileTest extends TestCase
                 'address_district',
                 'address_village',
                 'address_detail',
+                'latitude',
+                'longitude',
             ])
             ->assertRedirect('/profile');
     }
