@@ -42,8 +42,8 @@ class PublicAccessController extends Controller
         return Inertia::render('PublicAccess/Favourites', []);
     }
 
-    public function notification()
+    public function results()
     {
-        return Inertia::render('PublicAccess/Notification', []);
+        return Inertia::render('PublicAccess/Results', []);
     }
 }

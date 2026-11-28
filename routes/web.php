@@ -10,7 +10,7 @@ Route::prefix('/')->middleware('auth', 'verified')->group(function () {
     Route::get('', [PublicAccessController::class, 'home'])->name('home');
     Route::get('cart', [PublicAccessController::class, 'cart'])->name('cart');
     Route::get('favourites', [PublicAccessController::class, 'favourites'])->name('favourites');
-    Route::get('notification', [PublicAccessController::class, 'notification'])->name('notification');
+    Route::get('results', [PublicAccessController::class, 'results'])->name('results');
 
     Route::prefix('profile')->group(function () {
         Route::get('', [ProfileController::class, 'edit'])->name('profile.edit');
