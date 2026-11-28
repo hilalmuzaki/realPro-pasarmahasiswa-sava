@@ -16,18 +16,18 @@ import {
 import CardCategory from "@/Components/CardCategory";
 
 const categories = [
-    { icon: SmartPhone01Icon, label: "HP" },
+    { icon: SmartPhone01Icon, label: "Smartphone" },
     { icon: Tablet01Icon, label: "Tablet" },
     { icon: ComputerIcon, label: "Desktop" },
     { icon: HeadphonesIcon, label: "Accessories" },
-    { icon: TShirtIcon, label: "Pakaian Pria" },
-    { icon: Dress01Icon, label: "Pakaian Wanita" },
-    { icon: Bathtub01Icon, label: "Peralatan Mandi" },
+    { icon: TShirtIcon, label: "Men's Clothing" },
+    { icon: Dress01Icon, label: "Women's Clothing" },
+    { icon: Bathtub01Icon, label: "Shower Needs" },
     { icon: DropperIcon, label: "Skincare" },
     { icon: BlushBrush01Icon, label: "Makeup" },
-    { icon: PerfumeIcon, label: "Parfum" },
-    { icon: Sofa01Icon, label: "Furnitur" },
-    { icon: CookingPotIcon, label: "Alat Masak" },
+    { icon: PerfumeIcon, label: "Parfume" },
+    { icon: Sofa01Icon, label: "Furniture" },
+    { icon: CookingPotIcon, label: "Cooking Needs" },
 ];
 
 export default function Hero() {
