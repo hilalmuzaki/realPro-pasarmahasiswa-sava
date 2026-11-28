@@ -5,7 +5,7 @@ export default function Results() {
                 <h2 className="title-1 font-bold">
                     Search result for: ApaYangDicari
                 </h2>
-                <div className="div-grid-cols-245-1">
+                <div className="div-grid-cols-235-1">
                     <div className="card_post-parent-1">
                         <img
                             src="/images/contoh.jpeg"
