@@ -23,7 +23,7 @@ export default function Show({ post, authUser }) {
         <AuthenticatedLayout>
             <Head title={post.title} />
 
-            <div className="mx-auto max-w-6xl px-4 py-6">
+            <div className="top-section-parent-1">
                 {/* ── MOBILE: cols-1 ── */}
                 <div className="flex flex-col gap-6 sm:hidden">
                     <Section1 thumbnail={post.thumbnail} photos={post.photos} />
