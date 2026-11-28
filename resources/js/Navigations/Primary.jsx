@@ -204,7 +204,7 @@ export default function Primary() {
             <div
                 className={
                     (showingNavigationDropdown ? "block" : "hidden") +
-                    " lg:hidden"
+                    " lg:hidden sm:mx-28"
                 }
             >
                 <div className="space-y-1 pb-3 pt-2">
@@ -213,6 +213,30 @@ export default function Primary() {
                         active={route().current("home")}
                     >
                         Home
+                    </ResponsiveNavLink>
+                    <ResponsiveNavLink
+                        href={route("dashboard")}
+                        active={route().current("dashboard")}
+                    >
+                        Electronics
+                    </ResponsiveNavLink>
+                    <ResponsiveNavLink
+                        href={route("dashboard")}
+                        active={route().current("dashboard")}
+                    >
+                        Fashion
+                    </ResponsiveNavLink>
+                    <ResponsiveNavLink
+                        href={route("dashboard")}
+                        active={route().current("dashboard")}
+                    >
+                        Personal Care
+                    </ResponsiveNavLink>
+                    <ResponsiveNavLink
+                        href={route("dashboard")}
+                        active={route().current("dashboard")}
+                    >
+                        Living
                     </ResponsiveNavLink>
                 </div>
 
