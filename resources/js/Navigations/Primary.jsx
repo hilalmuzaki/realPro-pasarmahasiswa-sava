@@ -79,13 +79,6 @@ export default function Primary() {
                                 >
                                     <ShoppingCartIcon className="nav-button-icon-child" />
                                 </Link>
-
-                                {/* <Link
-                                    href={route("notification")}
-                                    className="nav-button-icon-parent"
-                                >
-                                    <BellAlertIcon className="nav-button-icon-child" />
-                                </Link> */}
                             </div>
 
                             <Dropdown>
@@ -253,6 +246,12 @@ export default function Primary() {
                     <div className="mt-3 space-y-1">
                         <ResponsiveNavLink href={route("profile.edit")}>
                             Profile
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink href={route("profile.edit")}>
+                            Favourites
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink href={route("profile.edit")}>
+                            Shopping Cart
                         </ResponsiveNavLink>
                         <ResponsiveNavLink
                             method="post"
