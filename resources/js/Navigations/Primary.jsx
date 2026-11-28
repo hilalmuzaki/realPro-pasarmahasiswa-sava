@@ -6,10 +6,7 @@ import ResponsiveNavLink from "@/Components/ResponsiveNavLink";
 import SearchAutocompleteInput from "@/Components/SearchAutocompleteInput";
 import { Link, router, usePage } from "@inertiajs/react";
 import { useEffect, useState } from "react";
-import {
-    HeartIcon,
-    ShoppingCartIcon,
-} from "@heroicons/react/24/outline";
+import { HeartIcon, ShoppingCartIcon } from "@heroicons/react/24/outline";
 import {
     HeartIcon as HeartIconSolid,
     ShoppingCartIcon as ShoppingCartIconSolid,
@@ -60,8 +57,7 @@ export default function Primary() {
         runSearch(searchTerm, suggestion);
     };
 
-    const categoryHref = (category) =>
-        route("search", { category });
+    const categoryHref = (category) => route("search", { category });
     const isCategoryActive = (category) =>
         route().current("search") && filters.category === category;
 
@@ -178,7 +174,9 @@ export default function Primary() {
                                     </Dropdown.Trigger>
 
                                     <Dropdown.Content>
-                                        <Dropdown.Link href={route("profile.edit")}>
+                                        <Dropdown.Link
+                                            href={route("profile.edit")}
+                                        >
                                             Profile
                                         </Dropdown.Link>
                                         <Dropdown.Link
@@ -261,20 +259,24 @@ export default function Primary() {
                             dismissSignal={dismissSignal}
                         />
 
-                        <SearchAutocompleteInput
-                            value={region}
-                            onChange={setRegion}
-                            onSelectSuggestion={chooseRegion}
-                            routeName="search.region-suggestions"
-                            placeholder="Region"
-                            ariaLabel="Region"
-                            errorMessage="Region suggestions could not be loaded."
-                            dismissSignal={dismissSignal}
-                        />
+                        <div className="w-full h-fit hidden sm:block">
+                            <SearchAutocompleteInput
+                                value={region}
+                                onChange={setRegion}
+                                onSelectSuggestion={chooseRegion}
+                                routeName="search.region-suggestions"
+                                placeholder="Region"
+                                ariaLabel="Region"
+                                errorMessage="Region suggestions could not be loaded."
+                                dismissSignal={dismissSignal}
+                            />
+                        </div>
                     </div>
-                    <CTAPrimaryButton type="submit" className="shrink-0">
-                        Search
-                    </CTAPrimaryButton>
+                    <div className="w-fit h-fit hidden lg:block">
+                        <CTAPrimaryButton type="submit" className="shrink-0">
+                            Search
+                        </CTAPrimaryButton>
+                    </div>
                 </form>
             </div>
 
