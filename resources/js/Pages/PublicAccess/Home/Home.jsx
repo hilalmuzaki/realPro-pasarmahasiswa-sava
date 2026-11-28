@@ -9,10 +9,12 @@ export default function Home() {
         <AuthenticatedLayout>
             <Head title="Home" />
 
-            <Hero />
+            <section className="hero_section-parent-1">
+                {/* <Hero /> */}
+            </section>
 
             <div className="section-parent-1 -mt-12">
-                <PostsList />
+                {/* <PostsList /> */}
                 <Results />
             </div>
         </AuthenticatedLayout>

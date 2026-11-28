@@ -2,8 +2,8 @@ export default function Results() {
     return (
         <section className="">
             <div className="div-context-parent-1">
-                <h2 className="title-1 font-bold text-center">
-                    Get items at low prices here
+                <h2 className="title-1 font-bold">
+                    Search result for: ApaYangDicari
                 </h2>
                 <div className="div-grid-cols-245-1">
                     <div className="card_post-parent-1">

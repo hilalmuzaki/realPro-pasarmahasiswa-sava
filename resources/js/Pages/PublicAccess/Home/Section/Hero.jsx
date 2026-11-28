@@ -34,26 +34,24 @@ export default function Hero() {
     const columns = Math.max(1, Math.ceil(categories.length / 2));
 
     return (
-        <section className="hero_section-parent-1">
-            <div
-                className="hero-group-category-1"
-                style={{ "--category-cols": columns }}
-            >
-                {categories.map((category) => (
-                    <CardCategory
-                        key={category.label}
-                        icon={
-                            <HugeiconsIcon
-                                icon={category.icon}
-                                size={40}
-                                strokeWidth={1.5}
-                                className="size-10"
-                            />
-                        }
-                        label={category.label}
-                    />
-                ))}
-            </div>
-        </section>
+        <div
+            className="hero-group-category-1"
+            style={{ "--category-cols": columns }}
+        >
+            {categories.map((category) => (
+                <CardCategory
+                    key={category.label}
+                    icon={
+                        <HugeiconsIcon
+                            icon={category.icon}
+                            size={40}
+                            strokeWidth={1.5}
+                            className="size-10"
+                        />
+                    }
+                    label={category.label}
+                />
+            ))}
+        </div>
     );
 }
