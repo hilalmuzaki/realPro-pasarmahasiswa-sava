@@ -74,7 +74,7 @@ const Content = ({
                 >
                     <div
                         className={
-                            `rounded-b-xl ` +
+                            `rounded-b-sm ` +
                             contentClasses
                         }
                     >
