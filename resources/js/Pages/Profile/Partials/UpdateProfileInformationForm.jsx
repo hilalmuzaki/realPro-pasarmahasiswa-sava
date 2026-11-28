@@ -47,7 +47,6 @@ export default function UpdateProfileInformation({
                         value={data.username}
                         onChange={(e) => setData('username', e.target.value)}
                         required
-                        isFocused
                         autoComplete="username"
                     />
 
