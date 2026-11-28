@@ -71,7 +71,7 @@ export default function Primary() {
                 <div className="flex justify-between">
                     <div className="flex">
                         <div className="flex shrink-0 items-center">
-                            <Link href={route("home")}>
+                            <Link href={route("home")} className="bg-white1/10">
                                 <ApplicationLogo className="flex w-16 sm:w-[72px] lg:w-[92px] h-auto" />
                             </Link>
                         </div>
