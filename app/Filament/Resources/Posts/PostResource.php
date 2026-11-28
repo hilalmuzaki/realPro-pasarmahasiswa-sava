@@ -2,12 +2,12 @@
 
 namespace App\Filament\Resources\Posts;
 
-use App\Filament\Resources\Posts\Pages\CreatePosts;
-use App\Filament\Resources\Posts\Pages\EditPosts;
+use App\Filament\Resources\Posts\Pages\CreatePost;
+use App\Filament\Resources\Posts\Pages\EditPost;
 use App\Filament\Resources\Posts\Pages\ListPosts;
-use App\Filament\Resources\Posts\Schemas\PostsForm;
+use App\Filament\Resources\Posts\Schemas\PostForm;
 use App\Filament\Resources\Posts\Tables\PostsTable;
-use App\Models\Posts;
+use App\Models\Post;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -16,17 +16,17 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 
-class PostsResource extends Resource
+class PostResource extends Resource
 {
-    protected static ?string $model = Posts::class;
+    protected static ?string $model = Post::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static ?string $recordTitleAttribute = 'Posts';
+    protected static ?string $recordTitleAttribute = 'Post';
 
     public static function form(Schema $schema): Schema
     {
-        return PostsForm::configure($schema);
+        return PostForm::configure($schema);
     }
 
     public static function table(Table $table): Table
@@ -45,8 +45,8 @@ class PostsResource extends Resource
     {
         return [
             'index' => ListPosts::route('/'),
-            'create' => CreatePosts::route('/create'),
-            'edit' => EditPosts::route('/{record}/edit'),
+            'create' => CreatePost::route('/create'),
+            'edit' => EditPost::route('/{record}/edit'),
         ];
     }
 
