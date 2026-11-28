@@ -23,7 +23,7 @@ class PostForm
                 TextInput::make('price')
                     ->required()
                     ->numeric()
-                    ->prefix('$'),
+                    ->prefix('RP'),
                 Textarea::make('description')
                     ->required()
                     ->columnSpanFull(),
