@@ -32,7 +32,7 @@ export default function Primary() {
                             </Link>
                         </div>
 
-                        <div className="hidden items-center sm:-my-px sm:ms-10 sm:flex">
+                        <div className="hidden items-center sm:-my-px sm:ms-10 lg:flex">
                             <NavLink
                                 href={route("dashboard")}
                                 active={route().current("dashboard")}
@@ -63,7 +63,7 @@ export default function Primary() {
                         </div>
                     </div>
 
-                    <div className="hidden sm:ms-6 sm:flex sm:items-center">
+                    <div className="hidden lg:ms-6 lg:flex lg:items-center">
                         <div className="flex items-center gap-3 relative ms-3">
                             <div className="flex gap-1 items-center">
                                 <Link
@@ -136,7 +136,7 @@ export default function Primary() {
                         </div>
                     </div>
 
-                    <div className="-me-2 flex items-center sm:hidden">
+                    <div className="-me-2 flex items-center lg:hidden">
                         <button
                             onClick={() =>
                                 setShowingNavigationDropdown(
@@ -204,7 +204,7 @@ export default function Primary() {
             <div
                 className={
                     (showingNavigationDropdown ? "block" : "hidden") +
-                    " sm:hidden"
+                    " lg:hidden"
                 }
             >
                 <div className="space-y-1 pb-3 pt-2">
