@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ProfileAddressUpdateRequest;
 use App\Http\Requests\ProfileUpdateRequest;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
@@ -36,6 +37,26 @@ class ProfileController extends Controller
         }
 
         $request->user()->save();
+
+        return Redirect::route('profile.edit');
+    }
+
+    /**
+     * Update the user's address information.
+     */
+    public function updateAddress(ProfileAddressUpdateRequest $request): RedirectResponse
+    {
+        $validated = $request->validated();
+
+        $request->user()->forceFill([
+            'address' => json_encode([
+                'province' => $validated['address_province'] ?? '',
+                'city' => $validated['address_city'] ?? '',
+                'district' => $validated['address_district'] ?? '',
+                'village' => $validated['address_village'] ?? '',
+                'detail' => $validated['address_detail'] ?? '',
+            ], JSON_UNESCAPED_UNICODE),
+        ])->save();
 
         return Redirect::route('profile.edit');
     }

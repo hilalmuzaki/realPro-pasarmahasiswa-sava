@@ -64,6 +64,55 @@ class ProfileTest extends TestCase
         $this->assertNotNull($user->refresh()->email_verified_at);
     }
 
+    public function test_profile_address_can_be_updated(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this
+            ->actingAs($user)
+            ->patch('/profile/address', [
+                'address_province' => 'West Java',
+                'address_city' => 'Bandung',
+                'address_district' => 'Coblong',
+                'address_village' => 'Dago',
+                'address_detail' => 'Jl. Ir. H. Juanda No. 10',
+            ]);
+
+        $response
+            ->assertSessionHasNoErrors()
+            ->assertRedirect('/profile');
+
+        $user->refresh();
+
+        $this->assertSame([
+            'province' => 'West Java',
+            'city' => 'Bandung',
+            'district' => 'Coblong',
+            'village' => 'Dago',
+            'detail' => 'Jl. Ir. H. Juanda No. 10',
+        ], json_decode($user->address, true));
+    }
+
+    public function test_profile_address_requires_all_fields(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this
+            ->actingAs($user)
+            ->from('/profile')
+            ->patch('/profile/address', []);
+
+        $response
+            ->assertSessionHasErrors([
+                'address_province',
+                'address_city',
+                'address_district',
+                'address_village',
+                'address_detail',
+            ])
+            ->assertRedirect('/profile');
+    }
+
     public function test_user_can_delete_their_account(): void
     {
         $user = User::factory()->create();

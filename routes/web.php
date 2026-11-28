@@ -15,6 +15,7 @@ Route::prefix('/')->middleware('auth', 'verified')->group(function () {
     Route::prefix('profile')->group(function () {
         Route::get('', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::patch('', [ProfileController::class, 'update'])->name('profile.update');
+        Route::patch('address', [ProfileController::class, 'updateAddress'])->name('profile.address.update');
         Route::delete('', [ProfileController::class, 'destroy'])->name('profile.destroy');
     });
 });
