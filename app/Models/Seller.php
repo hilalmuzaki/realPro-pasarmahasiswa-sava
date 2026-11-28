@@ -10,7 +10,7 @@ class Seller extends Authenticatable implements MustVerifyEmail
 {
     use HasFactory;
 
-    protected $fillable = ['username', 'name', 'email', 'password'];
+    protected $fillable = ['username', 'name', 'email', 'password', 'address'];
 
     public function posts()
     {
