@@ -30,6 +30,7 @@ class SellerPanelProvider extends PanelProvider
         return $panel
             ->id('seller')
             ->path('seller')
+            ->favicon(asset('images/logo-pasar-mahasiswa.webp'))
             ->login(Login::class)
             ->registration(Register::class)
             ->emailVerification()

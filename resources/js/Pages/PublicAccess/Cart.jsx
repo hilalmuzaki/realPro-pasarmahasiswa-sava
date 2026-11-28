@@ -8,11 +8,14 @@ import {
     PlusIcon,
     ShoppingCartIcon,
 } from "@heroicons/react/24/outline";
-import { Head, Link, router } from "@inertiajs/react";
+import { Head, Link, router, usePage } from "@inertiajs/react";
 import { useEffect, useState } from "react";
 
 export default function Cart({ cartItems = [], userAddress = null }) {
-    const whatsappNumber = "6289612812239";
+    const whatsappNumber =
+        usePage().props.whatsappNumber ||
+        import.meta.env.VITE_WHATSAPP_NUMBER ||
+        "";
     const [selectedIds, setSelectedIds] = useState(() =>
         cartItems.map((item) => item.id),
     );

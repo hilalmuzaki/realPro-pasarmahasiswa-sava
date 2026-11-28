@@ -41,6 +41,7 @@ class HandleInertiaRequests extends Middleware
             'flash' => [
                 'notification' => fn () => $request->session()->get('notification'),
             ],
+            'whatsappNumber' => config('services.whatsapp.number'),
         ];
     }
 }

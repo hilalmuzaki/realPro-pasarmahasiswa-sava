@@ -5,7 +5,7 @@ import {
     HeartIcon as HeartIconSolid,
     ShoppingCartIcon as ShoppingCartIconSolid,
 } from "@heroicons/react/24/solid";
-import { router } from "@inertiajs/react";
+import { router, usePage } from "@inertiajs/react";
 import { useState } from "react";
 
 export default function Section3({
@@ -17,7 +17,10 @@ export default function Section3({
     isInCart = false,
     isAuthenticated = false,
 }) {
-    const whatsappNumber = "6289612812239";
+    const whatsappNumber =
+        usePage().props.whatsappNumber ||
+        import.meta.env.VITE_WHATSAPP_NUMBER ||
+        "";
     const [processingAction, setProcessingAction] = useState(null);
 
     const buildWhatsappMessage = () => {
