@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicAccessController;
 use Illuminate\Support\Facades\Route;
@@ -17,6 +18,8 @@ Route::prefix('/')->middleware('auth', 'verified')->group(function () {
         Route::delete('', [ProfileController::class, 'destroy'])->name('profile.destroy');
     });
 });
+
+Route::get('/posts/{post:slug}', [PostController::class, 'show'])->name('posts.show');
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');

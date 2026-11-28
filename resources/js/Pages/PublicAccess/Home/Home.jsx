@@ -4,7 +4,7 @@ import Hero from "./Section/Hero";
 import PostsList from "./Section/PostsList";
 import Results from "./Section/Results";
 
-export default function Home() {
+export default function Home({ posts }) {
     return (
         <AuthenticatedLayout>
             <Head title="Home" />
@@ -14,7 +14,7 @@ export default function Home() {
             </section>
 
             <div className="section-parent-1 -mt-12">
-                <PostsList />
+                <PostsList posts={posts} />
             </div>
 
             {/* <div className="top-section-parent-1">
