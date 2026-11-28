@@ -1,4 +1,4 @@
-export default function PostsCard() {
+export default function PostCard() {
     return (
         <div className="card_post-parent-1">
             <img
