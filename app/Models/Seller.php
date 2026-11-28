@@ -2,9 +2,18 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class Seller extends Model
+class Seller extends Authenticatable implements MustVerifyEmail
 {
-    //
+    use HasFactory;
+
+    protected $fillable = ['username', 'name', 'email', 'password'];
+
+    public function posts()
+    {
+        return $this->hasMany(Post::class, 'post');
+    }
 }
