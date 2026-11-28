@@ -139,8 +139,8 @@ class PostSearchTest extends TestCase
             'name' => 'New Seller',
             'email' => 'new-seller@example.com',
             'password' => 'password',
-            'email_verified_at' => now(),
         ]);
+        $seller->forceFill(['email_verified_at' => now()])->save();
 
         $this->actingAs($seller, 'seller')
             ->get('/seller/posts')

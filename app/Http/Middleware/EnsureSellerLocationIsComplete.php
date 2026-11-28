@@ -15,7 +15,8 @@ class EnsureSellerLocationIsComplete
         $seller = Auth::guard('seller')->user();
 
         if (
-            !$seller
+            ! $seller
+            || ! $seller->hasVerifiedEmail()
             || $seller->hasCompleteLocation()
             || $request->routeIs('filament.seller.auth.profile')
         ) {
