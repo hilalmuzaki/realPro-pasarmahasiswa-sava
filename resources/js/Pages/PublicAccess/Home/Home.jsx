@@ -2,7 +2,7 @@ import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
 import { Head } from "@inertiajs/react";
 import Hero from "./Section/Hero";
 import PostsList from "./Section/PostsList";
-import Results from "./Section/Results";
+import SearchResults from "./Section/SearchResults";
 
 export default function Home({ posts }) {
     return (
@@ -18,7 +18,7 @@ export default function Home({ posts }) {
             </div>
 
             {/* <div className="top-section-parent-1">
-                <Results />
+                <SearchResults />
             </div> */}
         </AuthenticatedLayout>
     );
