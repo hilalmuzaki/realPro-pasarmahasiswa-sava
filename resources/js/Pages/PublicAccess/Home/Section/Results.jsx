@@ -1,10 +1,10 @@
-export default function SearchResults() {
+export default function Results() {
     return (
         <section className="">
             <div className="div-context-parent-1">
-                <h2 className="body-1 font-bold">
-                    Search result for: ApaYangDicari
-                </h2>
+                <div className="div-row-context-child-1">
+                    {/* tempat atribut filter */}
+                </div>
                 <div className="div-grid-cols-235-1">
                     <PostCard
                         key={post.id}

@@ -2,7 +2,7 @@ import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
 import { Head } from "@inertiajs/react";
 import Hero from "./Section/Hero";
 import PostsList from "./Section/PostsList";
-import SearchResults from "./Section/SearchResults";
+import SearchResults from "./Section/Results";
 
 export default function Home({ posts }) {
     return (
