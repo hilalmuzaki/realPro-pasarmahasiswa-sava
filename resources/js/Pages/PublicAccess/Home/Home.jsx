@@ -10,13 +10,16 @@ export default function Home() {
             <Head title="Home" />
 
             <section className="hero_section-parent-1">
-                {/* <Hero /> */}
+                <Hero />
             </section>
 
             <div className="section-parent-1 -mt-12">
-                {/* <PostsList /> */}
-                <Results />
+                <PostsList />
             </div>
+
+            {/* <div className="top-section-parent-1">
+                <Results />
+            </div> */}
         </AuthenticatedLayout>
     );
 }
