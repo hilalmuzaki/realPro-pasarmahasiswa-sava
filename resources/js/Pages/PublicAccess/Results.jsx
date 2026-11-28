@@ -42,7 +42,7 @@ export default function Results({ posts, filters, categories }) {
             <Head title="Search Results" />
 
             <div className="top-section-parent-1">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="section-child-1">
                     <form
                         onSubmit={submitFilters}
                         className="mb-8 grid grid-cols-1 gap-4 rounded-2xl border border-black1/10 bg-white1 p-4 sm:grid-cols-2 lg:grid-cols-6"
