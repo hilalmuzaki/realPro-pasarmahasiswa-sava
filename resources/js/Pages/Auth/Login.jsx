@@ -39,7 +39,7 @@ export default function Login({ status, canResetPassword }) {
                         href={route("register")}
                         className="-mx-1 hover:opacity-70 text-primary"
                     >
-                        "Register"
+                        Register
                     </Link>
                     <p className="">a new account</p>
                 </div>
