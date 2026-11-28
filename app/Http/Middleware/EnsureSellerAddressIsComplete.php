@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
-class EnsureSellerLocationIsComplete
+class EnsureSellerAddressIsComplete
 {
     public function handle(Request $request, Closure $next): Response
     {
@@ -17,18 +17,14 @@ class EnsureSellerLocationIsComplete
         if (
             ! $seller
             || ! $seller->hasVerifiedEmail()
-            || $seller->hasCompleteLocation()
+            || $seller->hasCompleteAddress()
             || $request->routeIs('filament.seller.auth.profile')
         ) {
             return $next($request);
         }
 
-        $message = filled($seller->address)
-            ? 'You must enter your location coordinates first.'
-            : 'You must enter your address first.';
-
         Notification::make()
-            ->title($message)
+            ->title('You must enter your address first.')
             ->danger()
             ->duration(10000)
             ->send();

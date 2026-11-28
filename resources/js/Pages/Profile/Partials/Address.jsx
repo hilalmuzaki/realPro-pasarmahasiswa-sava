@@ -52,8 +52,6 @@ export default function Address({ className = '' }) {
             address_district: initialAddress.district,
             address_village: initialAddress.village,
             address_detail: initialAddress.detail,
-            latitude: user?.latitude ?? '',
-            longitude: user?.longitude ?? '',
         });
 
     const submit = (e) => {
@@ -70,9 +68,7 @@ export default function Address({ className = '' }) {
                 <h2 className="text-lg font-medium text-gray-900">Address</h2>
 
                 <p className="mt-1 text-sm text-gray-600">
-                    Update your account&apos;s address and enter the coordinates
-                    for your location in decimal degrees (for example,
-                    -6.2000000 and 106.8166667).
+                    Update your account&apos;s address information.
                 </p>
             </header>
 
@@ -197,37 +193,6 @@ export default function Address({ className = '' }) {
                             className="mt-2"
                             message={errors.address_detail}
                         />
-                    </div>
-                    <div>
-                        <InputLabel htmlFor="latitude" value="Latitude" />
-                        <TextInput
-                            id="latitude"
-                            type="number"
-                            step="any"
-                            min="-90"
-                            max="90"
-                            className="mt-1 block w-full"
-                            value={data.latitude}
-                            onChange={(e) => setData('latitude', e.target.value)}
-                            required
-                        />
-                        <InputError className="mt-2" message={errors.latitude} />
-                    </div>
-
-                    <div>
-                        <InputLabel htmlFor="longitude" value="Longitude" />
-                        <TextInput
-                            id="longitude"
-                            type="number"
-                            step="any"
-                            min="-180"
-                            max="180"
-                            className="mt-1 block w-full"
-                            value={data.longitude}
-                            onChange={(e) => setData('longitude', e.target.value)}
-                            required
-                        />
-                        <InputError className="mt-2" message={errors.longitude} />
                     </div>
                 </div>
 

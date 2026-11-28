@@ -14,12 +14,9 @@ class PostController extends Controller
         // If authenticated user (buyer), check address
         if (Auth::check()) {
             $user = Auth::user();
-            if (!$user->hasCompleteLocation()) {
-                $message = filled($user->address)
-                    ? 'You must enter your location coordinates first.'
-                    : 'You must enter your address first.';
-
-                return redirect()->route('profile.edit')->with('notification', $message);
+            if (!$user->hasCompleteAddress()) {
+                return redirect()->route('profile.edit')
+                    ->with('notification', 'You must enter your address first.');
             }
         }
 

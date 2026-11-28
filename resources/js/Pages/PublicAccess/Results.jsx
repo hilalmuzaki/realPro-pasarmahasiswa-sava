@@ -113,7 +113,6 @@ export default function Results({ posts, filters, categories }) {
                                 <option value="price_asc">
                                     Price - Low to High
                                 </option>
-                                <option value="nearby">Nearby</option>
                                 <option value="price_range">Range of Price</option>
                             </select>
                         </div>

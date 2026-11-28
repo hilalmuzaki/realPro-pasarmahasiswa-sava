@@ -15,7 +15,7 @@ class CreatePost extends CreateRecord
         /** @var \App\Models\Seller $seller */
         $seller = Filament::auth()->user();
 
-        if (empty($seller->address)) {
+        if (!$seller->hasCompleteAddress()) {
             $this->redirect(url('/seller/profile'));
         }
     }

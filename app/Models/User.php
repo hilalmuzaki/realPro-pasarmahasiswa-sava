@@ -26,8 +26,6 @@ class User extends Authenticatable implements MustVerifyEmail
         'email',
         'password',
         'address',
-        'latitude',
-        'longitude',
     ];
 
     public function posts()
@@ -35,11 +33,9 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Post::class, 'post');
     }
 
-    public function hasCompleteLocation(): bool
+    public function hasCompleteAddress(): bool
     {
-        return filled($this->address)
-            && is_numeric($this->latitude)
-            && is_numeric($this->longitude);
+        return filled($this->address);
     }
 
     /**

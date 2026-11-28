@@ -20,8 +20,6 @@ class ProfileAddressUpdateRequest extends FormRequest
             'address_district' => ['required', 'string', 'max:255'],
             'address_village' => ['required', 'string', 'max:255'],
             'address_detail' => ['required', 'string', 'max:1000'],
-            'latitude' => ['required', 'numeric', 'between:-90,90'],
-            'longitude' => ['required', 'numeric', 'between:-180,180'],
         ];
     }
 
@@ -38,8 +36,6 @@ class ProfileAddressUpdateRequest extends FormRequest
             'address_district' => 'district',
             'address_village' => 'village / sub-district',
             'address_detail' => 'address details',
-            'latitude' => 'latitude',
-            'longitude' => 'longitude',
         ];
     }
 }

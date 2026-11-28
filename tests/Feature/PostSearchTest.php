@@ -20,8 +20,6 @@ class PostSearchTest extends TestCase
             'bookdealer',
             'North Book Shop',
             'Bandung',
-            -6.9,
-            107.6,
         );
         $this->createPost($seller, 'Tablet Case', 'Electronics', 'Accessories', 250);
         $this->createPost($seller, 'Desk Lamp', 'Living', 'Furniture', 100);
@@ -72,46 +70,13 @@ class PostSearchTest extends TestCase
                 ->where('posts.0.title', 'Tablet Case'));
     }
 
-    public function test_nearby_search_sorts_posts_by_seller_distance(): void
-    {
-        $user = User::factory()->create([
-            'address' => '{"city":"Bandung"}',
-            'latitude' => -6.9,
-            'longitude' => 107.6,
-        ]);
-        $nearSeller = $this->createSeller(
-            'near_seller',
-            'Nearby Seller',
-            'Bandung',
-            -6.901,
-            107.6,
-        );
-        $farSeller = $this->createSeller(
-            'far_seller',
-            'Far Seller',
-            'Jakarta',
-            -6.95,
-            107.6,
-        );
-        $this->createPost($farSeller, 'Far Post', 'Living', 'Furniture', 100);
-        $this->createPost($nearSeller, 'Nearby Post', 'Living', 'Furniture', 900);
-
-        $this->actingAs($user)
-            ->get('/search?sort=nearby')
-            ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->where('posts.0.title', 'Nearby Post')
-                ->where('posts.1.title', 'Far Post'));
-    }
-
-    public function test_nearby_search_redirects_users_without_a_complete_location(): void
+    public function test_search_rejects_the_removed_nearby_sort(): void
     {
         $user = User::factory()->create();
 
         $this->actingAs($user)
             ->get('/search?sort=nearby')
-            ->assertRedirect('/profile')
-            ->assertSessionHas('notification', 'You must enter your address first.');
+            ->assertSessionHasErrors('sort');
     }
 
     public function test_opening_a_post_redirects_users_without_an_address_to_profile(): void
@@ -120,8 +85,6 @@ class PostSearchTest extends TestCase
             'complete_seller',
             'Complete Seller',
             'Bandung',
-            -6.9,
-            107.6,
         );
         $post = $this->createPost($seller, 'Address Required Post', 'Living', 'Furniture', 100);
         $user = User::factory()->create();
@@ -132,7 +95,24 @@ class PostSearchTest extends TestCase
             ->assertSessionHas('notification', 'You must enter your address first.');
     }
 
-    public function test_sellers_must_complete_their_location_before_opening_the_seller_panel(): void
+    public function test_opening_a_post_only_requires_an_address_not_coordinates(): void
+    {
+        $seller = $this->createSeller(
+            'addressed_seller',
+            'Addressed Seller',
+            'Bandung',
+        );
+        $post = $this->createPost($seller, 'Addressed Seller Post', 'Living', 'Furniture', 100);
+        $user = User::factory()->create([
+            'address' => '{"province":"West Java","city":"Bandung"}',
+        ]);
+
+        $this->actingAs($user)
+            ->get('/posts/'.$post->slug)
+            ->assertOk();
+    }
+
+    public function test_sellers_must_enter_an_address_before_opening_the_seller_panel(): void
     {
         $seller = Seller::create([
             'username' => 'new_seller',
@@ -147,12 +127,40 @@ class PostSearchTest extends TestCase
             ->assertRedirect('/seller/profile');
     }
 
+    public function test_sellers_with_an_address_can_open_the_seller_panel_without_coordinates(): void
+    {
+        $seller = $this->createSeller(
+            'addressed_seller',
+            'Addressed Seller',
+            'Bandung',
+        );
+        $seller->forceFill(['email_verified_at' => now()])->save();
+
+        $this->actingAs($seller, 'seller')
+            ->get('/seller/posts')
+            ->assertOk();
+    }
+
+    public function test_seller_profile_does_not_render_coordinate_fields(): void
+    {
+        $seller = $this->createSeller(
+            'profile_seller',
+            'Profile Seller',
+            'Bandung',
+        );
+        $seller->forceFill(['email_verified_at' => now()])->save();
+
+        $this->actingAs($seller, 'seller')
+            ->get('/seller/profile')
+            ->assertOk()
+            ->assertDontSee('Latitude')
+            ->assertDontSee('Longitude');
+    }
+
     private function createSeller(
         string $username,
         string $name,
         string $city,
-        float $latitude,
-        float $longitude,
     ): Seller {
         return Seller::create([
             'username' => $username,
@@ -160,8 +168,6 @@ class PostSearchTest extends TestCase
             'email' => $username . '@example.com',
             'password' => 'password',
             'address' => json_encode(['city' => $city]),
-            'latitude' => $latitude,
-            'longitude' => $longitude,
         ]);
     }
 

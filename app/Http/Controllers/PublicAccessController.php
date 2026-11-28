@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Filament\Resources\Posts\Schemas\PostForm;
 use App\Models\Post;
-use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Inertia\Inertia;
 use Illuminate\Http\Request;
@@ -54,7 +53,7 @@ class PublicAccessController extends Controller
             'region' => ['nullable', 'string', 'max:255'],
             'category' => ['nullable', 'string', 'max:255'],
             'sub_category' => ['nullable', 'string', 'max:255'],
-            'sort' => ['nullable', 'in:recent,price_desc,price_asc,nearby,price_range'],
+            'sort' => ['nullable', 'in:recent,price_desc,price_asc,price_range'],
             'min_price' => ['nullable', 'numeric', 'min:0'],
             'max_price' => ['nullable', 'numeric', 'min:0'],
         ]);
@@ -111,32 +110,13 @@ class PublicAccessController extends Controller
             }
         }
 
-        if ($sort === 'nearby') {
-            $user = $request->user();
+        match ($sort) {
+            'recent' => $postsQuery->orderByDesc('created_at')->orderByDesc('id'),
+            'price_desc' => $postsQuery->orderByDesc('price'),
+            default => $postsQuery->orderBy('price')->orderByDesc('created_at'),
+        };
 
-            if (!$user->hasCompleteLocation()) {
-                $message = filled($user->address)
-                    ? 'You must enter your location coordinates first.'
-                    : 'You must enter your address first.';
-
-                return redirect()->route('profile.edit')->with('notification', $message);
-            }
-
-            $posts = $postsQuery
-                ->orderBy('price')
-                ->orderByDesc('created_at')
-                ->get()
-                ->sortBy(fn (Post $post) => $this->distanceFromUser($post, $user))
-                ->values();
-        } else {
-            match ($sort) {
-                'recent' => $postsQuery->orderByDesc('created_at')->orderByDesc('id'),
-                'price_desc' => $postsQuery->orderByDesc('price'),
-                default => $postsQuery->orderBy('price')->orderByDesc('created_at'),
-            };
-
-            $posts = $postsQuery->get();
-        }
+        $posts = $postsQuery->get();
 
         return Inertia::render('PublicAccess/Results', [
             'posts' => $posts->map(fn (Post $post) => [
@@ -186,24 +166,5 @@ class PublicAccessController extends Controller
             ->pluck('title');
 
         return response()->json($suggestions);
-    }
-
-    private function distanceFromUser(Post $post, User $user): float
-    {
-        $seller = $post->seller;
-
-        if (!$seller || !is_numeric($seller->latitude) || !is_numeric($seller->longitude)) {
-            return INF;
-        }
-
-        $latitudeDelta = deg2rad((float) $seller->latitude - (float) $user->latitude);
-        $longitudeDelta = deg2rad((float) $seller->longitude - (float) $user->longitude);
-        $userLatitude = deg2rad((float) $user->latitude);
-        $sellerLatitude = deg2rad((float) $seller->latitude);
-
-        $haversine = sin($latitudeDelta / 2) ** 2
-            + cos($userLatitude) * cos($sellerLatitude) * sin($longitudeDelta / 2) ** 2;
-
-        return 6371 * 2 * asin(min(1, sqrt($haversine)));
     }
 }
