@@ -182,7 +182,7 @@ export default function Results({ posts, filters, categories }) {
                         </div>
                     </form>
 
-                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                    <div className="div-grid-cols-235-1">
                         {posts.map((post) => (
                             <PostCard
                                 key={post.id}
