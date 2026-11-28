@@ -10,4 +10,9 @@ class InternalUser extends Model
     use HasFactory;
 
     protected $fillable = ['username', 'name', 'email', 'password'];
+
+    public function posts()
+    {
+        return $this->hasMany(Post::class, 'post');
+    }
 }
