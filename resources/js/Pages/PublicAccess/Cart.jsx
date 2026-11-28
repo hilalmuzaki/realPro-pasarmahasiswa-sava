@@ -98,10 +98,10 @@ export default function Cart({ cartItems = [], userAddress = null }) {
             .join("\n");
 
         const message = [
-            "Hello, I would like to order the following items:",
+            "Halo, Saya ingin memesan item ini:",
             itemLines,
             `Total: ${formatPrice(totalPrice)}`,
-            `Delivery Address: ${formattedAddress}`,
+            `Tolong diantarkan ke sini: ${formattedAddress}`,
         ].join("\n\n");
 
         return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;

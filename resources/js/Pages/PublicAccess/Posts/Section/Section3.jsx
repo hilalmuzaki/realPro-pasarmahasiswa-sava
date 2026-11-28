@@ -27,7 +27,7 @@ export default function Section3({
         const formattedAddress = formatAddress(userAddress);
 
         return encodeURIComponent(
-            `Halo kak ${sellerName}, Saya mau order ${postTitle}. Tolong diantarkan ke ${formattedAddress}.`,
+            `Halo, Saya ingin memesan ${postTitle}. Tolong diantarkan ke sini: ${formattedAddress}.`,
         );
     };
 
