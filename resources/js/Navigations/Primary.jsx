@@ -117,9 +117,6 @@ export default function Primary() {
                                     <Dropdown.Link href={route("profile.edit")}>
                                         Profile
                                     </Dropdown.Link>
-                                    <Dropdown.Link href={route("favourites")}>
-                                        Favourites
-                                    </Dropdown.Link>
                                     <Dropdown.Link
                                         href={route("logout")}
                                         method="post"
@@ -134,7 +131,7 @@ export default function Primary() {
                                 href="/admin"
                                 className="parent-cta-2 font-bold text-sm"
                             >
-                                Jual Barang
+                                Sell Products
                             </Link>
                         </div>
                     </div>
