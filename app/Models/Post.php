@@ -11,4 +11,14 @@ class Post extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = ['internal_user_id', 'user_id', 'thumbnail', 'title', 'slug', 'price', 'description', ];
+
+    public function internalUser()
+    {
+        return $this->belongsTo(internalUser::class, 'internal_user_id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(internalUser::class, 'user_id');
+    }
 }
