@@ -12,9 +12,9 @@ class Post extends Model
 
     protected $fillable = ['internal_user_id', 'user_id', 'thumbnail', 'title', 'slug', 'price', 'description', ];
 
-    public function internalUser()
+    public function seller()
     {
-        return $this->belongsTo(internalUser::class, 'internal_user_id');
+        return $this->belongsTo(Seller::class, 'seller_id');
     }
 
     public function user()
