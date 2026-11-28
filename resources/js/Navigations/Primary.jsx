@@ -186,7 +186,7 @@ export default function Primary() {
                         <div className="sm:col-span-2">
                             <TextInput
                                 className="w-full border-black1/30"
-                                placeholder="Cari Barang di sini"
+                                placeholder="Search for items here"
                             />
                         </div>
 
@@ -197,7 +197,7 @@ export default function Primary() {
                     <div className="flex items-center">
                         <div className="hidden lg:flex">
                             <CTAPrimaryButton className="">
-                                Cari
+                                Search
                             </CTAPrimaryButton>
                         </div>
                     </div>
