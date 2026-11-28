@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->bigInteger('price');
             $table->longText('description');
+            $table->softDeletes();
             $table->timestamps();
         });
     }
