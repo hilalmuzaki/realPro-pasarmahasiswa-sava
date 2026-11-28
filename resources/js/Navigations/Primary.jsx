@@ -3,7 +3,7 @@ import CTAPrimaryButton from "@/Components/CTAPrimaryButton";
 import Dropdown from "@/Components/Dropdown";
 import NavLink from "@/Components/NavLink";
 import ResponsiveNavLink from "@/Components/ResponsiveNavLink";
-import TextInput from "@/Components/TextInput";
+import SearchAutocompleteInput from "@/Components/SearchAutocompleteInput";
 import { Link, router, usePage } from "@inertiajs/react";
 import { useEffect, useState } from "react";
 import {
@@ -29,70 +29,35 @@ export default function Primary() {
         useState(false);
     const [searchTerm, setSearchTerm] = useState(filters.query ?? "");
     const [region, setRegion] = useState(filters.region ?? "");
-    const [suggestions, setSuggestions] = useState([]);
-    const [suggestionError, setSuggestionError] = useState("");
+    const [dismissSignal, setDismissSignal] = useState(0);
 
     useEffect(() => {
-        const query = searchTerm.trim();
+        setSearchTerm(filters.query ?? "");
+        setRegion(filters.region ?? "");
+    }, [filters.query, filters.region]);
 
-        if (!query) {
-            setSuggestions([]);
-            setSuggestionError("");
-            return undefined;
-        }
-
-        const controller = new AbortController();
-        const timeout = window.setTimeout(() => {
-            fetch(route("search.suggestions", { query }), {
-                headers: { Accept: "application/json" },
-                signal: controller.signal,
-            })
-                .then((response) => {
-                    if (!response.ok) {
-                        throw new Error("Search suggestions could not be loaded.");
-                    }
-
-                    return response.json();
-                })
-                .then((results) => {
-                    setSuggestions(results);
-                    setSuggestionError("");
-                })
-                .catch((error) => {
-                    if (controller.signal.aborted) {
-                        return;
-                    }
-
-                    console.error(error);
-                    setSuggestions([]);
-                    setSuggestionError("Search suggestions could not be loaded.");
-                });
-        }, 250);
-
-        return () => {
-            window.clearTimeout(timeout);
-            controller.abort();
-        };
-    }, [searchTerm]);
-
-    const submitSearch = (event) => {
-        event.preventDefault();
-        setSuggestions([]);
+    const runSearch = (queryValue, regionValue) => {
+        setDismissSignal((count) => count + 1);
         router.get(
             route("search"),
-            { query: searchTerm.trim(), region: region.trim() },
+            { query: queryValue.trim(), region: regionValue.trim() },
             { preserveScroll: false },
         );
     };
 
+    const submitSearch = (event) => {
+        event.preventDefault();
+        runSearch(searchTerm, region);
+    };
+
     const chooseSuggestion = (suggestion) => {
         setSearchTerm(suggestion);
-        setSuggestions([]);
-        router.get(
-            route("search"),
-            { query: suggestion, region: region.trim() },
-            { preserveScroll: false },
-        );
+        runSearch(suggestion, region);
+    };
+
+    const chooseRegion = (suggestion) => {
+        setRegion(suggestion);
+        runSearch(searchTerm, suggestion);
     };
 
     const categoryHref = (category) =>
@@ -284,48 +249,27 @@ export default function Primary() {
                     className="mb-3 flex items-start justify-between gap-2"
                 >
                     <div className="grid w-full grid-cols-1 items-start gap-2 sm:grid-cols-3">
-                        <div className="relative sm:col-span-2">
-                            <TextInput
-                                className="w-full border-black1/30"
-                                placeholder="Search for items here"
-                                value={searchTerm}
-                                onChange={(event) =>
-                                    setSearchTerm(event.target.value)
-                                }
-                                autoComplete="off"
-                                aria-label="Search posts"
-                                aria-expanded={suggestions.length > 0}
-                            />
-                            {(suggestions.length > 0 || suggestionError) && (
-                                <div className="absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-xl border border-black1/20 bg-white1 shadow-lg">
-                                    {suggestionError ? (
-                                        <p className="px-4 py-3 text-sm text-red1">
-                                            {suggestionError}
-                                        </p>
-                                    ) : (
-                                        suggestions.map((suggestion) => (
-                                            <button
-                                                key={suggestion}
-                                                type="button"
-                                                className="block w-full px-4 py-3 text-left text-sm text-black1 hover:bg-primary hover:text-white1"
-                                                onClick={() =>
-                                                    chooseSuggestion(suggestion)
-                                                }
-                                            >
-                                                {suggestion}
-                                            </button>
-                                        ))
-                                    )}
-                                </div>
-                            )}
-                        </div>
+                        <SearchAutocompleteInput
+                            containerClassName="sm:col-span-2"
+                            value={searchTerm}
+                            onChange={setSearchTerm}
+                            onSelectSuggestion={chooseSuggestion}
+                            routeName="search.suggestions"
+                            placeholder="Search for items here"
+                            ariaLabel="Search posts"
+                            errorMessage="Search suggestions could not be loaded."
+                            dismissSignal={dismissSignal}
+                        />
 
-                        <TextInput
-                            className="w-full border-black1/30"
-                            placeholder="Region"
+                        <SearchAutocompleteInput
                             value={region}
-                            onChange={(event) => setRegion(event.target.value)}
-                            aria-label="Region"
+                            onChange={setRegion}
+                            onSelectSuggestion={chooseRegion}
+                            routeName="search.region-suggestions"
+                            placeholder="Region"
+                            ariaLabel="Region"
+                            errorMessage="Region suggestions could not be loaded."
+                            dismissSignal={dismissSignal}
                         />
                     </div>
                     <CTAPrimaryButton type="submit" className="shrink-0">

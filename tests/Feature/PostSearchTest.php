@@ -70,6 +70,54 @@ class PostSearchTest extends TestCase
                 ->where('posts.0.title', 'Tablet Case'));
     }
 
+    public function test_region_suggestions_return_matching_seller_regions(): void
+    {
+        Seller::create([
+            'username' => 'bandung_seller',
+            'name' => 'Bandung Seller',
+            'email' => 'bandung@example.com',
+            'password' => 'password',
+            'address' => json_encode([
+                'province' => 'Jawa Barat',
+                'city' => 'Kota Bandung',
+                'district' => 'Coblong',
+                'village' => 'Dago',
+                'detail' => 'Jl. Dago Juanda No. 10',
+            ]),
+        ]);
+
+        Seller::create([
+            'username' => 'jakarta_seller',
+            'name' => 'Jakarta Seller',
+            'email' => 'jakarta@example.com',
+            'password' => 'password',
+            'address' => json_encode([
+                'province' => 'DKI Jakarta',
+                'city' => 'Jakarta Selatan',
+                'district' => 'Kebayoran Baru',
+                'village' => 'Senayan',
+                'detail' => 'Jl. Senayan No. 1',
+            ]),
+        ]);
+
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get('/search/region-suggestions?query=Bandung')
+            ->assertOk()
+            ->assertExactJson(['Kota Bandung']);
+
+        $this->actingAs($user)
+            ->get('/search/region-suggestions?query=Jakarta')
+            ->assertOk()
+            ->assertExactJson(['Jakarta Selatan', 'DKI Jakarta']);
+
+        $this->actingAs($user)
+            ->get('/search/region-suggestions?query=Juanda')
+            ->assertOk()
+            ->assertExactJson([]);
+    }
+
     public function test_search_rejects_the_removed_nearby_sort(): void
     {
         $user = User::factory()->create();

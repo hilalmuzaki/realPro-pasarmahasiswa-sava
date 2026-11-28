@@ -16,18 +16,18 @@ import {
 import CardCategory from "@/Components/CardCategory";
 
 const categories = [
-    { icon: SmartPhone01Icon, label: "Smartphone" },
-    { icon: Tablet01Icon, label: "Tablet" },
-    { icon: ComputerIcon, label: "Desktop" },
-    { icon: HeadphonesIcon, label: "Accessories" },
-    { icon: TShirtIcon, label: "Men's Clothing" },
-    { icon: Dress01Icon, label: "Women's Clothing" },
-    { icon: Bathtub01Icon, label: "Shower Needs" },
-    { icon: DropperIcon, label: "Skincare" },
-    { icon: BlushBrush01Icon, label: "Makeup" },
-    { icon: PerfumeIcon, label: "Parfume" },
-    { icon: Sofa01Icon, label: "Furniture" },
-    { icon: CookingPotIcon, label: "Cooking Needs" },
+    { icon: SmartPhone01Icon, label: "Smartphone", category: "Electronics" },
+    { icon: Tablet01Icon, label: "Tablet", category: "Electronics" },
+    { icon: ComputerIcon, label: "Desktop", category: "Electronics" },
+    { icon: HeadphonesIcon, label: "Accessories", category: "Electronics" },
+    { icon: TShirtIcon, label: "Men's Clothing", category: "Fashion" },
+    { icon: Dress01Icon, label: "Women's Clothing", category: "Fashion" },
+    { icon: Bathtub01Icon, label: "Shower Needs", category: "Personal Care" },
+    { icon: DropperIcon, label: "Skincare", category: "Personal Care" },
+    { icon: BlushBrush01Icon, label: "Makeup", category: "Personal Care" },
+    { icon: PerfumeIcon, label: "Parfume", category: "Personal Care" },
+    { icon: Sofa01Icon, label: "Furniture", category: "Living" },
+    { icon: CookingPotIcon, label: "Cooking Needs", category: "Living" },
 ];
 
 export default function Hero() {
@@ -41,6 +41,10 @@ export default function Hero() {
             {categories.map((category) => (
                 <CardCategory
                     key={category.label}
+                    href={route("search", {
+                        category: category.category,
+                        sub_category: category.label,
+                    })}
                     icon={
                         <HugeiconsIcon
                             icon={category.icon}

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Filament\Resources\Posts\Schemas\PostForm;
 use App\Models\Post;
+use App\Models\Seller;
 use Illuminate\Http\JsonResponse;
 use Inertia\Inertia;
 use Illuminate\Http\Request;
@@ -247,6 +248,53 @@ class PublicAccessController extends Controller
             ->orderBy('title')
             ->limit(6)
             ->pluck('title');
+
+        return response()->json($suggestions);
+    }
+
+    public function regionSuggestions(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'query' => ['required', 'string', 'min:1', 'max:255'],
+        ]);
+        $query = trim($validated['query']);
+
+        if ($query === '') {
+            return response()->json([]);
+        }
+
+        $addresses = Seller::query()
+            ->whereNotNull('address')
+            ->where('address', 'like', '%' . $query . '%')
+            ->pluck('address');
+
+        $suggestions = $addresses
+            ->flatMap(function (string $address): array {
+                $decoded = json_decode($address, true);
+
+                if (is_array($decoded)) {
+                    return array_values(array_filter([
+                        $decoded['city'] ?? null,
+                        $decoded['province'] ?? null,
+                        $decoded['district'] ?? null,
+                        $decoded['village'] ?? null,
+                    ], fn ($value) => is_string($value) && trim($value) !== ''));
+                }
+
+                $trimmed = trim($address);
+
+                return $trimmed !== '' ? [$trimmed] : [];
+            })
+            ->map(fn (string $value) => trim($value))
+            ->filter(fn (string $value) => mb_stripos($value, $query) !== false)
+            ->unique()
+            ->sortBy(function (string $value) use ($query): array {
+                $startsWithQuery = mb_stripos($value, $query) === 0 ? 0 : 1;
+
+                return [$startsWithQuery, mb_strtolower($value)];
+            })
+            ->take(6)
+            ->values();
 
         return response()->json($suggestions);
     }

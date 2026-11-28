@@ -2,7 +2,7 @@ import CTAPrimaryButton from "@/Components/CTAPrimaryButton";
 import PostCard from "@/Components/PostCard";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
 import { Head, router } from "@inertiajs/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const fieldClassName =
     "w-full rounded-xl border border-black1/20 bg-white1 px-3 py-2 text-sm text-black1 focus:border-primary focus:ring-primary";
@@ -16,6 +16,17 @@ export default function Results({ posts, filters, categories }) {
         min_price: filters.min_price ?? "",
         max_price: filters.max_price ?? "",
     });
+
+    useEffect(() => {
+        setForm({
+            ...filters,
+            category: filters.category ?? "",
+            sub_category: filters.sub_category ?? "",
+            sort: filters.sort ?? "price_asc",
+            min_price: filters.min_price ?? "",
+            max_price: filters.max_price ?? "",
+        });
+    }, [filters]);
 
     const updateField = (field, value) => {
         setForm((current) => ({ ...current, [field]: value }));

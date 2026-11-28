@@ -20,6 +20,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('favourites/{post}/toggle', [FavouriteController::class, 'toggle'])->name('favourites.toggle');
     Route::delete('favourites/{post}', [FavouriteController::class, 'destroy'])->name('favourites.destroy');
     Route::get('search/suggestions', [PublicAccessController::class, 'searchSuggestions'])->name('search.suggestions');
+    Route::get('search/region-suggestions', [PublicAccessController::class, 'regionSuggestions'])->name('search.region-suggestions');
     Route::get('search', [PublicAccessController::class, 'search'])->name('search');
 
     Route::prefix('profile')->group(function () {
