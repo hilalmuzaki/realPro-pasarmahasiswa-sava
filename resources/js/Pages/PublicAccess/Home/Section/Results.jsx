@@ -2,7 +2,7 @@ export default function Results() {
     return (
         <section className="">
             <div className="div-context-parent-1">
-                <h2 className="title-1 font-bold">
+                <h2 className="body-1 font-bold">
                     Search result for: ApaYangDicari
                 </h2>
                 <div className="div-grid-cols-235-1">
