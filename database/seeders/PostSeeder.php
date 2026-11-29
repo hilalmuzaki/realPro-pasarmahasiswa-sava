@@ -122,13 +122,19 @@ class PostSeeder extends Seeder
     private const EXTRA_PHOTOS_PER_PRODUCT = 3;
 
     /**
-     * Seed 100 posts with sellers around UNNES Gunungpati and product-matched images.
+     * Total number of seeded posts to generate.
+     */
+    private const POST_COUNT = 50;
+
+    /**
+     * Seed 50 random posts across 10 sellers around UNNES Gunungpati,
+     * ensuring every sub-category receives at least one post and using product-matched images.
      */
     public function run(): void
     {
         $sellers = Seller::where('address', 'like', '%Gunungpati%')->get();
 
-        if ($sellers->isEmpty()) {
+        if ($sellers->count() !== 10) {
             $this->call(SellerSeeder::class);
             $sellers = Seller::where('address', 'like', '%Gunungpati%')->get();
         }
@@ -139,8 +145,24 @@ class PostSeeder extends Seeder
 
         $productImages = $this->prepareProductImages();
 
-        $categories = PostForm::CATEGORIES;
-        $categoryKeys = array_keys($categories);
+        // Remove previously seeded posts so re-seeding always yields exactly POST_COUNT seeded posts.
+        Post::where('thumbnail', 'like', 'posts/thumbnails/seed-%')->delete();
+
+        $allSubCategoryPairs = [];
+        foreach (PostForm::CATEGORIES as $category => $subCategories) {
+            foreach ($subCategories as $subCategory) {
+                $allSubCategoryPairs[] = [$category, $subCategory];
+            }
+        }
+
+        // Guarantee every sub-category appears at least once, then fill remaining slots randomly.
+        $slots = $allSubCategoryPairs;
+        while (count($slots) < self::POST_COUNT) {
+            $slots[] = $allSubCategoryPairs[array_rand($allSubCategoryPairs)];
+        }
+        $slots = array_slice($slots, 0, self::POST_COUNT);
+        shuffle($slots);
+
         $conditions = [
             'Kondisi baru segel',
             'Kondisi mulus terawat',
@@ -150,11 +172,9 @@ class PostSeeder extends Seeder
             'Stok terbatas',
         ];
 
-        for ($index = 1; $index <= 100; $index++) {
+        foreach ($slots as $slotIndex => [$category, $subCategory]) {
+            $index = $slotIndex + 1;
             $seller = $sellers->random();
-            $category = $categoryKeys[array_rand($categoryKeys)];
-            $subCategories = $categories[$category];
-            $subCategory = $subCategories[array_rand($subCategories)];
 
             $items = self::PRODUCT_CATALOG[$category][$subCategory];
             $template = $items[array_rand($items)];

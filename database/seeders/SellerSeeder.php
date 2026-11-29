@@ -8,7 +8,7 @@ use Illuminate\Database\Seeder;
 class SellerSeeder extends Seeder
 {
     /**
-     * Seed 20 seller accounts located around Universitas Negeri Semarang (UNNES),
+     * Seed 10 seller accounts located around Universitas Negeri Semarang (UNNES),
      * Kecamatan Gunungpati, Kota Semarang, differentiated by village (kelurahan).
      */
     public function run(): void
@@ -27,18 +27,6 @@ class SellerSeeder extends Seeder
                 ],
             ],
             [
-                'username' => 'siti_nurhaliza_shop',
-                'name' => 'Siti Nurhaliza',
-                'email' => 'siti.nurhaliza@example.com',
-                'address' => [
-                    'province' => 'Jawa Tengah',
-                    'city' => 'Kota Semarang',
-                    'district' => 'Gunungpati',
-                    'village' => 'Sekaran',
-                    'detail' => 'Gg. Mangga No. 18, Banaran, Sekaran',
-                ],
-            ],
-            [
                 'username' => 'budi_santoso_store',
                 'name' => 'Budi Santoso',
                 'email' => 'budi.santoso@example.com',
@@ -48,18 +36,6 @@ class SellerSeeder extends Seeder
                     'district' => 'Gunungpati',
                     'village' => 'Patemon',
                     'detail' => 'Jl. Patemon Raya No. 9, Dekat Kampus UNNES',
-                ],
-            ],
-            [
-                'username' => 'dewi_lestari_id',
-                'name' => 'Dewi Lestari',
-                'email' => 'dewi.lestari@example.com',
-                'address' => [
-                    'province' => 'Jawa Tengah',
-                    'city' => 'Kota Semarang',
-                    'district' => 'Gunungpati',
-                    'village' => 'Patemon',
-                    'detail' => 'Jl. Cempaka Sari Timur No. 45',
                 ],
             ],
             [
@@ -158,103 +134,12 @@ class SellerSeeder extends Seeder
                     'detail' => 'Jl. Dewi Sartika Barat No. 14',
                 ],
             ],
-            [
-                'username' => 'bagas_kurniawan',
-                'name' => 'Bagas Kurniawan',
-                'email' => 'bagas.kurniawan@example.com',
-                'address' => [
-                    'province' => 'Jawa Tengah',
-                    'city' => 'Kota Semarang',
-                    'district' => 'Gunungpati',
-                    'village' => 'Sumurejo',
-                    'detail' => 'Jl. Sumurejo Raya No. 21',
-                ],
-            ],
-            [
-                'username' => 'intan_permata',
-                'name' => 'Intan Permata Sari',
-                'email' => 'intan.permata@example.com',
-                'address' => [
-                    'province' => 'Jawa Tengah',
-                    'city' => 'Kota Semarang',
-                    'district' => 'Gunungpati',
-                    'village' => 'Sadeng',
-                    'detail' => 'Jl. Raya Sadeng No. 55',
-                ],
-            ],
-            [
-                'username' => 'arif_hidayatullah',
-                'name' => 'Arif Hidayatullah',
-                'email' => 'arif.hidayatullah@example.com',
-                'address' => [
-                    'province' => 'Jawa Tengah',
-                    'city' => 'Kota Semarang',
-                    'district' => 'Gunungpati',
-                    'village' => 'Kandri',
-                    'detail' => 'Jl. Goa Kreo No. 40, Kandri',
-                ],
-            ],
-            [
-                'username' => 'maya_kartika',
-                'name' => 'Maya Kartika',
-                'email' => 'maya.kartika@example.com',
-                'address' => [
-                    'province' => 'Jawa Tengah',
-                    'city' => 'Kota Semarang',
-                    'district' => 'Gunungpati',
-                    'village' => 'Cepoko',
-                    'detail' => 'Jl. Cepoko Raya No. 8',
-                ],
-            ],
-            [
-                'username' => 'galih_maulana',
-                'name' => 'Galih Maulana',
-                'email' => 'galih.maulana@example.com',
-                'address' => [
-                    'province' => 'Jawa Tengah',
-                    'city' => 'Kota Semarang',
-                    'district' => 'Gunungpati',
-                    'village' => 'Jatirejo',
-                    'detail' => 'Jl. Jatirejo Indah No. 19',
-                ],
-            ],
-            [
-                'username' => 'tasya_febrianti',
-                'name' => 'Tasya Febrianti',
-                'email' => 'tasya.febrianti@example.com',
-                'address' => [
-                    'province' => 'Jawa Tengah',
-                    'city' => 'Kota Semarang',
-                    'district' => 'Gunungpati',
-                    'village' => 'Plalangan',
-                    'detail' => 'Jl. Raya Plalangan No. 23',
-                ],
-            ],
-            [
-                'username' => 'yoga_saputra',
-                'name' => 'Yoga Saputra',
-                'email' => 'yoga.saputra@example.com',
-                'address' => [
-                    'province' => 'Jawa Tengah',
-                    'city' => 'Kota Semarang',
-                    'district' => 'Gunungpati',
-                    'village' => 'Sekaran',
-                    'detail' => 'Jl. Sekaran Raya Gg. Pete No. 15',
-                ],
-            ],
-            [
-                'username' => 'citra_anggraini',
-                'name' => 'Citra Anggraini',
-                'email' => 'citra.anggraini@example.com',
-                'address' => [
-                    'province' => 'Jawa Tengah',
-                    'city' => 'Kota Semarang',
-                    'district' => 'Gunungpati',
-                    'village' => 'Patemon',
-                    'detail' => 'Jl. Banaran Barat No. 90, Patemon',
-                ],
-            ],
         ];
+
+        $seededEmails = array_column($sellers, 'email');
+        Seller::where('email', 'like', '%@example.com')
+            ->whereNotIn('email', $seededEmails)
+            ->delete();
 
         foreach ($sellers as $sellerData) {
             $seller = Seller::updateOrCreate(
