@@ -24,3 +24,6 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+/php-portable
+/php-8.3.37-Win32-vs16-x64
+/dist-portable
