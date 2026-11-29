@@ -1,0 +1,30 @@
+==================================================
+  PASAR MAHASISWA - PANDUAN PENGGUNAAN OFFLINE
+==================================================
+
+1. CARA EKSTRAK (PENTING AGAR TIDAK DIBLOKIR WINDOWS)
+   - Klik kanan file "pasarmahasiswa-portable.zip" -> pilih "Properties".
+   - Jika ada kotak centang "Unblock" di bagian bawah, centang lalu klik OK.
+   - Setelah itu, ekstrak (Extract All) ke folder mana saja.
+
+2. CARA MENJALANKAN APLIKASI
+   - Buka folder hasil ekstrak, lalu klik 2x (double-click) file "MULAI.bat".
+   - Jika muncul jendela biru "SmartScreen can't be reached right now"
+     atau "Windows protected your PC":
+       * Klik tombol "Run" (atau klik "More info" -> "Run anyway").
+       * Peringatan ini wajar untuk file dari internet saat offline, hanya muncul sekali.
+   - Tunggu beberapa detik sampai browser otomatis terbuka ke:
+     http://127.0.0.1:8000
+   - JANGAN TUTUP jendela hitam (MULAI.bat) selama memakai aplikasi.
+     Tutup jendela hitam tersebut jika sudah selesai.
+
+3. AKUN DEMO (OPSIONAL)
+   - Pembeli: bisa langsung daftar akun baru lewat halaman Register.
+   - Penjual (http://127.0.0.1:8000/seller):
+     Email    : rizky.pratama@example.com
+     Password : password
+
+4. RESET DATA KE AWAL
+   - Tutup jendela server terlebih dahulu.
+   - Hapus file "database\database.sqlite", lalu klik 2x "MULAI.bat" lagi.
+     Database & data awal akan dibuat ulang secara otomatis.

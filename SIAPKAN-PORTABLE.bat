@@ -62,8 +62,8 @@ mkdir "%OUT_DIR%"
 
 echo [3/5] Menyalin file proyek ke %OUT_DIR%...
 robocopy "%~dp0." "%OUT_DIR%" /E /NFL /NDL /NJH /NJS /NC /NS /NP ^
-    /XD ".git" "node_modules" "tests" "dist-portable" "php-8.*" "storage\logs" "storage\framework\sessions" "storage\framework\views" "storage\framework\cache" ^
-    /XF ".env" ".env.backup" ".env.production" "hot" "database.sqlite" ".phpunit.result.cache" "SIAPKAN-PORTABLE.bat" "PANDUAN-PORTABLE.md"
+    /XD "%~dp0.git" "%~dp0node_modules" "%~dp0tests" "%~dp0dist-portable" "%~dp0php-8.3.37-Win32-vs16-x64" "%~dp0storage\logs" "%~dp0storage\framework\sessions" "%~dp0storage\framework\views" "%~dp0storage\framework\cache" ^
+    /XF ".env" ".env.backup" ".env.production" "hot" "database.sqlite" ".phpunit.result.cache" "SIAPKAN-PORTABLE.bat"
 
 :: Robocopy mengembalikan exit code 0-7 untuk sukses, >=8 untuk error
 if %errorlevel% GEQ 8 (
@@ -80,7 +80,7 @@ if exist "%OUT_DIR%\public\storage" (
     del /f /q "%OUT_DIR%\public\storage" >nul 2>&1
 )
 
-:: Buat struktur folder storage kosong yang dibutuhkan Laravel
+:: Buat struktur folder storage & bootstrap cache yang dibutuhkan Laravel
 mkdir "%OUT_DIR%\storage\framework\sessions" >nul 2>&1
 mkdir "%OUT_DIR%\storage\framework\views" >nul 2>&1
 mkdir "%OUT_DIR%\storage\framework\cache\data" >nul 2>&1
@@ -88,12 +88,13 @@ mkdir "%OUT_DIR%\storage\logs" >nul 2>&1
 mkdir "%OUT_DIR%\storage\app\public" >nul 2>&1
 mkdir "%OUT_DIR%\bootstrap\cache" >nul 2>&1
 
-:: 4. Konfigurasi .env portable & pre-seed database SQLite
+:: 4. Konfigurasi .env portable (bawa WHATSAPP_NUMBER & MAIL_FROM_ADDRESS dari .env root) & pre-seed SQLite
 echo [4/5] Menyiapkan .env dan database SQLite (migrate + seed)...
+set "ROOT_ENV=%~dp0.env"
 pushd "%OUT_DIR%"
 
 copy /y ".env.example" ".env" >nul
-"%PHP_BIN%" -r "$f = file_get_contents('.env'); $f = str_replace(['APP_URL=http://localhost', 'APP_DEBUG=true'], ['APP_URL=http://127.0.0.1:8000', 'APP_DEBUG=false'], $f); file_put_contents('.env', $f);"
+"%PHP_BIN%" -r "$srcPath = getenv('ROOT_ENV'); $src = ($srcPath && file_exists($srcPath)) ? file_get_contents($srcPath) : ''; $dst = file_get_contents('.env'); foreach (['APP_NAME', 'MAIL_FROM_ADDRESS', 'WHATSAPP_NUMBER'] as $k) { if ($src !== '' && preg_match('/^' . $k . '=(.*)$/m', $src, $m)) { $v = trim($m[1]); if ($v !== '') { $dst = preg_replace('/^' . $k . '=.*$/m', $k . '=' . $v, $dst); } } } $dst = preg_replace('/^APP_URL=.*$/m', 'APP_URL=http://127.0.0.1:8000', $dst); $dst = preg_replace('/^APP_DEBUG=.*$/m', 'APP_DEBUG=false', $dst); $dst = preg_replace('/^PHP_CLI_SERVER_WORKERS=.*$/m', 'PHP_CLI_SERVER_WORKERS=1', $dst); file_put_contents('.env', $dst);"
 "%PHP_BIN%" artisan key:generate --force >nul
 
 type nul > "database\database.sqlite"
@@ -112,7 +113,7 @@ if exist "%~dp0bootstrap\cache\services.php" copy /y "%~dp0bootstrap\cache\servi
 if exist "storage\logs\laravel.log" del /f /q "storage\logs\laravel.log" >nul 2>&1
 popd
 
-:: 5. Cek apakah php-portable sudah ada
+:: 5. Cek apakah php-portable sudah ada & bersihkan Mark-of-the-Web (Zone.Identifier)
 if not exist "%OUT_DIR%\php-portable\php.exe" (
     echo.
     echo [PERHATIAN] Folder "php-portable\" belum ditemukan!
@@ -123,8 +124,8 @@ if not exist "%OUT_DIR%\php-portable\php.exe" (
     echo.
 )
 
-echo [5/5] Membuat file ZIP...
-powershell -NoProfile -Command "$ProgressPreference = 'SilentlyContinue'; Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::CreateFromDirectory('%OUT_DIR%', '%ZIP_FILE%')"
+echo [5/5] Membersihkan Zone.Identifier dan membuat file ZIP...
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference = 'SilentlyContinue'; Unblock-File -LiteralPath '%OUT_DIR%\MULAI.bat' -ErrorAction SilentlyContinue; if (Test-Path '%OUT_DIR%\php-portable') { Get-ChildItem -LiteralPath '%OUT_DIR%\php-portable' -Recurse -File -ErrorAction SilentlyContinue | Unblock-File -ErrorAction SilentlyContinue }; if (Test-Path '%ZIP_FILE%') { Remove-Item -LiteralPath '%ZIP_FILE%' -Force }; Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::CreateFromDirectory('%OUT_DIR%', '%ZIP_FILE%', [System.IO.Compression.CompressionLevel]::Fastest, $false)"
 
 echo.
 echo ==================================================
@@ -133,6 +134,6 @@ echo   Folder : %OUT_DIR%
 echo   ZIP    : %ZIP_FILE%
 echo ==================================================
 echo.
-pause
+if /I "%~1" NEQ "--no-pause" pause
 popd
 endlocal
