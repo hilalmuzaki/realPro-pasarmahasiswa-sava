@@ -8,7 +8,8 @@ use Illuminate\Database\Seeder;
 class SellerSeeder extends Seeder
 {
     /**
-     * Seed 20 Indonesian seller accounts with complete Indonesian addresses.
+     * Seed 20 seller accounts located around Universitas Negeri Semarang (UNNES),
+     * Kecamatan Gunungpati, Kota Semarang, differentiated by village (kelurahan).
      */
     public function run(): void
     {
@@ -18,11 +19,11 @@ class SellerSeeder extends Seeder
                 'name' => 'Rizky Pratama',
                 'email' => 'rizky.pratama@example.com',
                 'address' => [
-                    'province' => 'Jawa Barat',
-                    'city' => 'Kota Bandung',
-                    'district' => 'Coblong',
-                    'village' => 'Dago',
-                    'detail' => 'Jl. Ir. H. Juanda No. 112',
+                    'province' => 'Jawa Tengah',
+                    'city' => 'Kota Semarang',
+                    'district' => 'Gunungpati',
+                    'village' => 'Sekaran',
+                    'detail' => 'Jl. Taman Siswa No. 12 (Depan Gerbang Utama UNNES)',
                 ],
             ],
             [
@@ -30,11 +31,11 @@ class SellerSeeder extends Seeder
                 'name' => 'Siti Nurhaliza',
                 'email' => 'siti.nurhaliza@example.com',
                 'address' => [
-                    'province' => 'DKI Jakarta',
-                    'city' => 'Jakarta Selatan',
-                    'district' => 'Kebayoran Baru',
-                    'village' => 'Senayan',
-                    'detail' => 'Jl. Hang Tuah Raya No. 18',
+                    'province' => 'Jawa Tengah',
+                    'city' => 'Kota Semarang',
+                    'district' => 'Gunungpati',
+                    'village' => 'Sekaran',
+                    'detail' => 'Gg. Mangga No. 18, Banaran, Sekaran',
                 ],
             ],
             [
@@ -42,11 +43,11 @@ class SellerSeeder extends Seeder
                 'name' => 'Budi Santoso',
                 'email' => 'budi.santoso@example.com',
                 'address' => [
-                    'province' => 'DI Yogyakarta',
-                    'city' => 'Kabupaten Sleman',
-                    'district' => 'Depok',
-                    'village' => 'Caturtunggal',
-                    'detail' => 'Jl. Kaliurang KM 5,5 Gg. Megatruh No. 9',
+                    'province' => 'Jawa Tengah',
+                    'city' => 'Kota Semarang',
+                    'district' => 'Gunungpati',
+                    'village' => 'Patemon',
+                    'detail' => 'Jl. Patemon Raya No. 9, Dekat Kampus UNNES',
                 ],
             ],
             [
@@ -54,11 +55,11 @@ class SellerSeeder extends Seeder
                 'name' => 'Dewi Lestari',
                 'email' => 'dewi.lestari@example.com',
                 'address' => [
-                    'province' => 'Jawa Timur',
-                    'city' => 'Kota Surabaya',
-                    'district' => 'Gubeng',
-                    'village' => 'Airlangga',
-                    'detail' => 'Jl. Dharmawangsa No. 45',
+                    'province' => 'Jawa Tengah',
+                    'city' => 'Kota Semarang',
+                    'district' => 'Gunungpati',
+                    'village' => 'Patemon',
+                    'detail' => 'Jl. Cempaka Sari Timur No. 45',
                 ],
             ],
             [
@@ -68,9 +69,9 @@ class SellerSeeder extends Seeder
                 'address' => [
                     'province' => 'Jawa Tengah',
                     'city' => 'Kota Semarang',
-                    'district' => 'Tembalang',
-                    'village' => 'Bulusan',
-                    'detail' => 'Jl. Prof. Soedarto No. 27',
+                    'district' => 'Gunungpati',
+                    'village' => 'Kalisegoro',
+                    'detail' => 'Jl. Raya Kalisegoro No. 27',
                 ],
             ],
             [
@@ -78,11 +79,11 @@ class SellerSeeder extends Seeder
                 'name' => 'Putri Amalia',
                 'email' => 'putri.amalia@example.com',
                 'address' => [
-                    'province' => 'Jawa Timur',
-                    'city' => 'Kota Malang',
-                    'district' => 'Lowokwaru',
-                    'village' => 'Ketawanggede',
-                    'detail' => 'Jl. Veteran No. 64',
+                    'province' => 'Jawa Tengah',
+                    'city' => 'Kota Semarang',
+                    'district' => 'Gunungpati',
+                    'village' => 'Ngijo',
+                    'detail' => 'Jl. Raya Ngijo No. 64',
                 ],
             ],
             [
@@ -90,11 +91,11 @@ class SellerSeeder extends Seeder
                 'name' => 'Fajar Nugroho',
                 'email' => 'fajar.nugroho@example.com',
                 'address' => [
-                    'province' => 'Jawa Barat',
-                    'city' => 'Kota Depok',
-                    'district' => 'Beji',
-                    'village' => 'Kukusan',
-                    'detail' => 'Jl. KH. M. Usman No. 33',
+                    'province' => 'Jawa Tengah',
+                    'city' => 'Kota Semarang',
+                    'district' => 'Gunungpati',
+                    'village' => 'Gunungpati',
+                    'detail' => 'Jl. Mr. Wuryanto No. 33',
                 ],
             ],
             [
@@ -102,11 +103,11 @@ class SellerSeeder extends Seeder
                 'name' => 'Nadia Kusuma',
                 'email' => 'nadia.kusuma@example.com',
                 'address' => [
-                    'province' => 'Jawa Barat',
-                    'city' => 'Kota Bogor',
-                    'district' => 'Bogor Tengah',
-                    'village' => 'Babakan',
-                    'detail' => 'Jl. Pajajaran No. 81',
+                    'province' => 'Jawa Tengah',
+                    'city' => 'Kota Semarang',
+                    'district' => 'Gunungpati',
+                    'village' => 'Pakintelan',
+                    'detail' => 'Jl. Raya Pakintelan No. 81',
                 ],
             ],
             [
@@ -114,11 +115,11 @@ class SellerSeeder extends Seeder
                 'name' => 'Dimas Setiawan',
                 'email' => 'dimas.setiawan@example.com',
                 'address' => [
-                    'province' => 'Banten',
-                    'city' => 'Kota Tangerang Selatan',
-                    'district' => 'Ciputat Timur',
-                    'village' => 'Cireundeu',
-                    'detail' => 'Jl. Ir. H. Juanda Ciputat No. 50',
+                    'province' => 'Jawa Tengah',
+                    'city' => 'Kota Semarang',
+                    'district' => 'Gunungpati',
+                    'village' => 'Mangunsari',
+                    'detail' => 'Jl. Mangunsari Raya No. 50',
                 ],
             ],
             [
@@ -127,10 +128,10 @@ class SellerSeeder extends Seeder
                 'email' => 'ayu.rahmawati@example.com',
                 'address' => [
                     'province' => 'Jawa Tengah',
-                    'city' => 'Kota Surakarta',
-                    'district' => 'Jebres',
-                    'village' => 'Kentingan',
-                    'detail' => 'Jl. Ir. Sutami No. 36A',
+                    'city' => 'Kota Semarang',
+                    'district' => 'Gunungpati',
+                    'village' => 'Nongkosawit',
+                    'detail' => 'Jl. Raya Nongkosawit No. 36A',
                 ],
             ],
             [
@@ -138,11 +139,11 @@ class SellerSeeder extends Seeder
                 'name' => 'Hendra Gunawan',
                 'email' => 'hendra.gunawan@example.com',
                 'address' => [
-                    'province' => 'Sumatera Utara',
-                    'city' => 'Kota Medan',
-                    'district' => 'Medan Baru',
-                    'village' => 'Padang Bulan',
-                    'detail' => 'Jl. Dr. Mansyur No. 72',
+                    'province' => 'Jawa Tengah',
+                    'city' => 'Kota Semarang',
+                    'district' => 'Gunungpati',
+                    'village' => 'Pongangan',
+                    'detail' => 'Jl. Raya Pongangan No. 72',
                 ],
             ],
             [
@@ -150,11 +151,11 @@ class SellerSeeder extends Seeder
                 'name' => 'Rina Oktaviani',
                 'email' => 'rina.oktaviani@example.com',
                 'address' => [
-                    'province' => 'Sumatera Barat',
-                    'city' => 'Kota Padang',
-                    'district' => 'Pauh',
-                    'village' => 'Limau Manis',
-                    'detail' => 'Jl. Kampus Unand No. 14',
+                    'province' => 'Jawa Tengah',
+                    'city' => 'Kota Semarang',
+                    'district' => 'Gunungpati',
+                    'village' => 'Sukorejo',
+                    'detail' => 'Jl. Dewi Sartika Barat No. 14',
                 ],
             ],
             [
@@ -162,11 +163,11 @@ class SellerSeeder extends Seeder
                 'name' => 'Bagas Kurniawan',
                 'email' => 'bagas.kurniawan@example.com',
                 'address' => [
-                    'province' => 'Sulawesi Selatan',
-                    'city' => 'Kota Makassar',
-                    'district' => 'Tamalanrea',
-                    'village' => 'Tamalanrea Indah',
-                    'detail' => 'Jl. Perintis Kemerdekaan KM 10 No. 21',
+                    'province' => 'Jawa Tengah',
+                    'city' => 'Kota Semarang',
+                    'district' => 'Gunungpati',
+                    'village' => 'Sumurejo',
+                    'detail' => 'Jl. Sumurejo Raya No. 21',
                 ],
             ],
             [
@@ -174,11 +175,11 @@ class SellerSeeder extends Seeder
                 'name' => 'Intan Permata Sari',
                 'email' => 'intan.permata@example.com',
                 'address' => [
-                    'province' => 'Bali',
-                    'city' => 'Kota Denpasar',
-                    'district' => 'Denpasar Barat',
-                    'village' => 'Dauh Puri Klod',
-                    'detail' => 'Jl. PB Sudirman No. 55',
+                    'province' => 'Jawa Tengah',
+                    'city' => 'Kota Semarang',
+                    'district' => 'Gunungpati',
+                    'village' => 'Sadeng',
+                    'detail' => 'Jl. Raya Sadeng No. 55',
                 ],
             ],
             [
@@ -186,11 +187,11 @@ class SellerSeeder extends Seeder
                 'name' => 'Arif Hidayatullah',
                 'email' => 'arif.hidayatullah@example.com',
                 'address' => [
-                    'province' => 'Sumatera Selatan',
-                    'city' => 'Kota Palembang',
-                    'district' => 'Ilir Barat I',
-                    'village' => 'Bukit Lama',
-                    'detail' => 'Jl. Srijaya Negara No. 40',
+                    'province' => 'Jawa Tengah',
+                    'city' => 'Kota Semarang',
+                    'district' => 'Gunungpati',
+                    'village' => 'Kandri',
+                    'detail' => 'Jl. Goa Kreo No. 40, Kandri',
                 ],
             ],
             [
@@ -198,11 +199,11 @@ class SellerSeeder extends Seeder
                 'name' => 'Maya Kartika',
                 'email' => 'maya.kartika@example.com',
                 'address' => [
-                    'province' => 'Lampung',
-                    'city' => 'Kota Bandar Lampung',
-                    'district' => 'Rajabasa',
-                    'village' => 'Gedong Meneng',
-                    'detail' => 'Jl. Prof. Dr. Sumantri Brojonegoro No. 8',
+                    'province' => 'Jawa Tengah',
+                    'city' => 'Kota Semarang',
+                    'district' => 'Gunungpati',
+                    'village' => 'Cepoko',
+                    'detail' => 'Jl. Cepoko Raya No. 8',
                 ],
             ],
             [
@@ -210,11 +211,11 @@ class SellerSeeder extends Seeder
                 'name' => 'Galih Maulana',
                 'email' => 'galih.maulana@example.com',
                 'address' => [
-                    'province' => 'Kalimantan Timur',
-                    'city' => 'Kota Samarinda',
-                    'district' => 'Samarinda Ulu',
-                    'village' => 'Gunung Kelua',
-                    'detail' => 'Jl. Kuaro No. 19',
+                    'province' => 'Jawa Tengah',
+                    'city' => 'Kota Semarang',
+                    'district' => 'Gunungpati',
+                    'village' => 'Jatirejo',
+                    'detail' => 'Jl. Jatirejo Indah No. 19',
                 ],
             ],
             [
@@ -222,11 +223,11 @@ class SellerSeeder extends Seeder
                 'name' => 'Tasya Febrianti',
                 'email' => 'tasya.febrianti@example.com',
                 'address' => [
-                    'province' => 'Jawa Barat',
-                    'city' => 'Kota Bekasi',
-                    'district' => 'Bekasi Selatan',
-                    'village' => 'Pekayon Jaya',
-                    'detail' => 'Jl. Taman Galaxy Raya No. 23',
+                    'province' => 'Jawa Tengah',
+                    'city' => 'Kota Semarang',
+                    'district' => 'Gunungpati',
+                    'village' => 'Plalangan',
+                    'detail' => 'Jl. Raya Plalangan No. 23',
                 ],
             ],
             [
@@ -234,11 +235,11 @@ class SellerSeeder extends Seeder
                 'name' => 'Yoga Saputra',
                 'email' => 'yoga.saputra@example.com',
                 'address' => [
-                    'province' => 'Kalimantan Barat',
-                    'city' => 'Kota Pontianak',
-                    'district' => 'Pontianak Tenggara',
-                    'village' => 'Bansir Laut',
-                    'detail' => 'Jl. Prof. Dr. H. Hadari Nawawi No. 15',
+                    'province' => 'Jawa Tengah',
+                    'city' => 'Kota Semarang',
+                    'district' => 'Gunungpati',
+                    'village' => 'Sekaran',
+                    'detail' => 'Jl. Sekaran Raya Gg. Pete No. 15',
                 ],
             ],
             [
@@ -246,11 +247,11 @@ class SellerSeeder extends Seeder
                 'name' => 'Citra Anggraini',
                 'email' => 'citra.anggraini@example.com',
                 'address' => [
-                    'province' => 'Aceh',
-                    'city' => 'Kota Banda Aceh',
-                    'district' => 'Syiah Kuala',
-                    'village' => 'Kopelma Darussalam',
-                    'detail' => 'Jl. Teuku Nyak Arief No. 90',
+                    'province' => 'Jawa Tengah',
+                    'city' => 'Kota Semarang',
+                    'district' => 'Gunungpati',
+                    'village' => 'Patemon',
+                    'detail' => 'Jl. Banaran Barat No. 90, Patemon',
                 ],
             ],
         ];

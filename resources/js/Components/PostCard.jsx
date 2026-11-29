@@ -16,7 +16,7 @@ export default function PostCard({ id, slug, thumbnail, title, price, seller }) 
                       typeof seller.address === "string"
                           ? JSON.parse(seller.address)
                           : seller.address;
-                  return [parsed.district, parsed.city].filter(Boolean).join(", ");
+                  return [parsed.village, parsed.district].filter(Boolean).join(", ");
               } catch {
                   return seller.address;
               }
